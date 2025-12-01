@@ -1,0 +1,11 @@
+flask
+transformers>=4.43.0
+torch
+torchaudio
+snac
+soundfile
+accelerate
+huggingface-hub
+hindi-xlit
+wordfreq
+bitsandbytes
