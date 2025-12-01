@@ -1,2 +1,2 @@
-# tts_self
-tts_self
+# hinglish_finetuned_tts
+backend and frontend
