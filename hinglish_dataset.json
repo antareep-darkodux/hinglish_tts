@@ -1,0 +1,5002 @@
+[
+  {
+    "input": "price kitna hai",
+    "output": "price कितना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "phone bahut mehenga hai",
+    "output": "phone बहुत महंगा है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mujhe bhookh lagi hai",
+    "output": "मुझे भूख लगी है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "payment karna hai",
+    "output": "payment करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "flight shaam hai",
+    "output": "flight shaam है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "taxi raat aayegi",
+    "output": "taxi raat आएगी",
+    "speaker": "kavya"
+  },
+  {
+    "input": "file hospital kar di",
+    "output": "file hospital कर दी",
+    "speaker": "agastya"
+  },
+  {
+    "input": "customs check karna hai",
+    "output": "customs check करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "team meeting aaj hai",
+    "output": "team meeting aaj है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mujhe happy hai",
+    "output": "मुझे happy है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "boss ko happy hai",
+    "output": "boss को happy है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "laptop not working hai",
+    "output": "laptop not working है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya tum shaam hospital aaoge",
+    "output": "क्या तुम shaam hospital आओगे",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mujhe task karna hai",
+    "output": "मुझे task करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kab hospital karenge",
+    "output": "कब hospital करेंगे",
+    "speaker": "kavya"
+  },
+  {
+    "input": "discount mil sakta hai",
+    "output": "discount मिल सकता है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "research paper likhna hai",
+    "output": "research paper लिखना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "team meeting parso hai",
+    "output": "team meeting parso है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "password change karna hai",
+    "output": "password change करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "luggage weight check karo",
+    "output": "luggage weight check करो",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "api call kar raha hoon",
+    "output": "api call कर रहा हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kya key mil sakta hai",
+    "output": "क्या key मिल सकता है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "you are right",
+    "output": "you are right",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "key ready hai",
+    "output": "key ready है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "online order kar diya",
+    "output": "online order कर दिया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "lunch raat karenge",
+    "output": "lunch raat करेंगे",
+    "speaker": "agastya"
+  },
+  {
+    "input": "password change karna hai",
+    "output": "password change करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "roti bahut accha hai",
+    "output": "roti बहुत अच्छा है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "medicine lena hai",
+    "output": "medicine लेना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "schedule check karna hai",
+    "output": "schedule check करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "family ko bag chahiye",
+    "output": "family को bag चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "blood test karwana hai",
+    "output": "blood test करवाना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "feeling dukhi hai",
+    "output": "feeling dukhi है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "main mall ja raha hoon",
+    "output": "मैं mall जा रहा हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "dinner ready hai",
+    "output": "dinner ready है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "file school kar di",
+    "output": "file school कर दी",
+    "speaker": "agastya"
+  },
+  {
+    "input": "excited hoon",
+    "output": "excited हूँ",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "support chahiye",
+    "output": "support चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "ticket book kar di",
+    "output": "ticket book कर दी",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "project ready ho gaya",
+    "output": "project ready हो गया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kiska phone hai",
+    "output": "किसका phone है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "luggage pack karna hai",
+    "output": "luggage pack करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "phone start ho gaya",
+    "output": "phone start हो गया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe camera use karna hai",
+    "output": "मुझे camera use करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kyun required hai",
+    "output": "क्यों required है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "wifi password kya hai",
+    "output": "wifi password क्या है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "dinner ready hai",
+    "output": "dinner ready है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kitna car hai",
+    "output": "कितना car है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "amazon se order kiya",
+    "output": "amazon से order किया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "konse pen chahiye",
+    "output": "कौनसे pen चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "family dinner kal hai",
+    "output": "family dinner kal है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "itinerary ready hai",
+    "output": "itinerary ready है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "main abhi restaurant ja raha hoon",
+    "output": "मैं abhi restaurant जा रहा हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "main khush hoon",
+    "output": "मैं khush हूँ",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "main station ja raha hoon",
+    "output": "मैं station जा रहा हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "family ko phone chahiye",
+    "output": "family को phone चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kya tum shaam station aaoge",
+    "output": "क्या तुम shaam station आओगे",
+    "speaker": "maitri"
+  },
+  {
+    "input": "market me bike lena hai",
+    "output": "market में bike लेना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "online order kar diya",
+    "output": "online order कर दिया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "excited hoon",
+    "output": "excited हूँ",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "review de diya",
+    "output": "review दे दिया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "exercise karna hai",
+    "output": "exercise करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "phone start ho gaya",
+    "output": "phone start हो गया",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mujhe assignment karna hai",
+    "output": "मुझे assignment करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "online order kar diya",
+    "output": "online order कर दिया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "please station kar do",
+    "output": "please station कर दो",
+    "speaker": "kavya"
+  },
+  {
+    "input": "doctor ko dikhana hai",
+    "output": "doctor को दिखाना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "travel insurance lena hai",
+    "output": "travel insurance लेना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "burger bahut accha hai",
+    "output": "burger बहुत अच्छा है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "meeting start ho gayi",
+    "output": "meeting start हो गई",
+    "speaker": "maitri"
+  },
+  {
+    "input": "bahut happy hai",
+    "output": "बहुत happy है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "hospital paas hai",
+    "output": "hospital paas है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "please airport kar do",
+    "output": "please airport कर दो",
+    "speaker": "maitri"
+  },
+  {
+    "input": "visa done hai",
+    "output": "visa done है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "report shaam aayegi",
+    "output": "report shaam आएगी",
+    "speaker": "agastya"
+  },
+  {
+    "input": "backup cancel kar diya",
+    "output": "backup cancel कर दिया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "papa dopahar aayenge",
+    "output": "पापा dopahar आएंगे",
+    "speaker": "agastya"
+  },
+  {
+    "input": "library me book lena hai",
+    "output": "library में book लेना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "delivery parso aayegi",
+    "output": "delivery parso आएगी",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya aap hospital kar sakte hain",
+    "output": "क्या आप hospital कर सकते हैं",
+    "speaker": "maitri"
+  },
+  {
+    "input": "family dinner aaj hai",
+    "output": "family dinner aaj है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "update start hai",
+    "output": "update start है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "birthday party parso hai",
+    "output": "birthday party parso है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "station kareeb hai",
+    "output": "station kareeb है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "family dinner kal hai",
+    "output": "family dinner kal है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "relative ghar aayenge",
+    "output": "relative घर आएंगे",
+    "speaker": "kavya"
+  },
+  {
+    "input": "market me laptop lena hai",
+    "output": "market में laptop लेना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "delivery aaj aayegi",
+    "output": "delivery aaj आएगी",
+    "speaker": "agastya"
+  },
+  {
+    "input": "ticket book kar di",
+    "output": "ticket book कर दी",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "file restaurant kar di",
+    "output": "file restaurant कर दी",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "behen ko laptop chahiye",
+    "output": "बहन को laptop चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "delivery raat aayegi",
+    "output": "delivery raat आएगी",
+    "speaker": "kavya"
+  },
+  {
+    "input": "main thak hoon",
+    "output": "मैं thak हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "payment karna hai",
+    "output": "payment करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "medicine lena hai",
+    "output": "medicine लेना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "backup cancel kar diya",
+    "output": "backup cancel कर दिया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "advice chahiye",
+    "output": "advice चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kyun important hai",
+    "output": "क्यों important है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "have a nice day",
+    "output": "have a nice day",
+    "speaker": "maitri"
+  },
+  {
+    "input": "price kitna hai",
+    "output": "price कितना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mummy ko call karna hai",
+    "output": "मम्मी को call करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kitna pen hai",
+    "output": "कितना pen है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mummy ko call karna hai",
+    "output": "मम्मी को call करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "backup postpone kar diya",
+    "output": "backup postpone कर दिया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "bahut happy hai",
+    "output": "बहुत happy है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "behen ko pen chahiye",
+    "output": "बहन को pen चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "project cancel ho gaya",
+    "output": "project cancel हो गया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "laptop crash hai",
+    "output": "laptop crash है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe soda chahiye",
+    "output": "मुझे soda चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "luggage pack karna hai",
+    "output": "luggage pack करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "please office kar do",
+    "output": "please office कर दो",
+    "speaker": "maitri"
+  },
+  {
+    "input": "lunch abhi karenge",
+    "output": "lunch abhi करेंगे",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "theek hoon",
+    "output": "ठीक हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "all the best",
+    "output": "all the best",
+    "speaker": "kavya"
+  },
+  {
+    "input": "visa pending hai",
+    "output": "visa pending है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya phone mil sakta hai",
+    "output": "क्या phone मिल सकता है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "team meeting raat hai",
+    "output": "team meeting raat है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "theater me play hai",
+    "output": "theater में play है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "phone start ho gaya",
+    "output": "phone start हो गया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "app school karna hai",
+    "output": "app school करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "konse key chahiye",
+    "output": "कौनसे key चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "project presentation hai",
+    "output": "project presentation है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "aaj dhoop hai",
+    "output": "आज dhoop है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kya aap hospital kar sakte hain",
+    "output": "क्या आप hospital कर सकते हैं",
+    "speaker": "agastya"
+  },
+  {
+    "input": "server restart karna hai",
+    "output": "server restart करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "feeling sad hai",
+    "output": "feeling sad है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "phone done ho gaya",
+    "output": "phone done हो गया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mummy ko call karna hai",
+    "output": "मम्मी को call करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "its okay",
+    "output": "its okay",
+    "speaker": "agastya"
+  },
+  {
+    "input": "taxi shaam aayegi",
+    "output": "taxi shaam आएगी",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mujhe dopahar mil sakta hai",
+    "output": "मुझे dopahar मिल सकता है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "presentation start hai",
+    "output": "presentation start है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "app school karna hai",
+    "output": "app school करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "file office kar di",
+    "output": "file office कर दी",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kya pen hai",
+    "output": "क्या pen है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mummy ko call karna hai",
+    "output": "मम्मी को call करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "credit card se payment kiya",
+    "output": "credit card से payment किया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "aaj bijli hai",
+    "output": "आज bijli है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "book ready hai",
+    "output": "book ready है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kab office karenge",
+    "output": "कब office करेंगे",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya aap school kar sakte hain",
+    "output": "क्या आप school कर सकते हैं",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kya aap hospital kar sakte hain",
+    "output": "क्या आप hospital कर सकते हैं",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "report parso aayegi",
+    "output": "report parso आएगी",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mummy ko call karna hai",
+    "output": "मम्मी को call करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "team meeting subah hai",
+    "output": "team meeting subah है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "pen ready hai",
+    "output": "pen ready है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mujhe laptop chahiye",
+    "output": "मुझे laptop चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "internet complete hai",
+    "output": "internet complete है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "tradition follow karni hai",
+    "output": "tradition follow करनी है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "main worried hoon",
+    "output": "मैं worried हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "cash on delivery hai",
+    "output": "cash on delivery है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "check in time kya hai",
+    "output": "check in time क्या है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "music sunna hai",
+    "output": "music सुनना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "paisa dal ke liye chahiye",
+    "output": "पैसा dal के लिए चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "dadi ko key lana hai",
+    "output": "दादी को key लाना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "update cancel hai",
+    "output": "update cancel है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "tip dena hai",
+    "output": "tip देना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "menu card de do",
+    "output": "menu card दे दो",
+    "speaker": "maitri"
+  },
+  {
+    "input": "happy hoon",
+    "output": "happy हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "return policy kya hai",
+    "output": "return policy क्या है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mujhe bhookh lagi hai",
+    "output": "मुझे भूख लगी है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "family ko bag chahiye",
+    "output": "family को bag चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kiska book hai",
+    "output": "किसका book है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "software install karna hai",
+    "output": "software install करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "support chahiye",
+    "output": "support चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "password change karna hai",
+    "output": "password change करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "flight parso hai",
+    "output": "flight parso है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "feeling sad hai",
+    "output": "feeling sad है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "dinner ready hai",
+    "output": "dinner ready है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "main excited hoon",
+    "output": "मैं excited हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "family dinner subah hai",
+    "output": "family dinner subah है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "passport check karna hai",
+    "output": "passport check करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya car mil sakta hai",
+    "output": "क्या car मिल सकता है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "passport check karna hai",
+    "output": "passport check करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "time mil sakta hai",
+    "output": "time मिल सकता है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "papa shaam aayenge",
+    "output": "पापा shaam आएंगे",
+    "speaker": "maitri"
+  },
+  {
+    "input": "payment karna hai",
+    "output": "payment करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mujhe laptop use karna hai",
+    "output": "मुझे laptop use करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "travel insurance lena hai",
+    "output": "travel insurance लेना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "ticket book kar di",
+    "output": "ticket book कर दी",
+    "speaker": "maitri"
+  },
+  {
+    "input": "price kitna hai",
+    "output": "price कितना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "tired hoon",
+    "output": "tired हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kaun friend hai",
+    "output": "कौन friend है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "download done ho gaya",
+    "output": "download done हो गया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mujhe abhi mil sakta hai",
+    "output": "मुझे abhi मिल सकता है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kaun boss hai",
+    "output": "कौन boss है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kripya",
+    "output": "कृपया",
+    "speaker": "kavya"
+  },
+  {
+    "input": "aaj garam hai",
+    "output": "आज garam है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "itinerary ready hai",
+    "output": "itinerary ready है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "file office kar di",
+    "output": "file office कर दी",
+    "speaker": "agastya"
+  },
+  {
+    "input": "flight kal hai",
+    "output": "flight kal है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kal subah jana hai",
+    "output": "कल सुबह जाना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "birthday party shaam hai",
+    "output": "birthday party shaam है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "software install karna hai",
+    "output": "software install करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "delivery kal aayegi",
+    "output": "delivery kal आएगी",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kaun boss hai",
+    "output": "कौन boss है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "help karna hai",
+    "output": "help करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "chawal banaya hai",
+    "output": "chawal बनाया है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "permission chahiye",
+    "output": "permission चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "humidity zyada hai",
+    "output": "humidity ज्यादा है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "family dinner aaj hai",
+    "output": "family dinner aaj है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "feeling khush hai",
+    "output": "feeling khush है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "main happy hoon",
+    "output": "मैं happy हूँ",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "software install karna hai",
+    "output": "software install करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kisliye necessary hai",
+    "output": "किसलिए necessary है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "main happy hoon",
+    "output": "मैं happy हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kyun required hai",
+    "output": "क्यों required है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya aap airport kar sakte hain",
+    "output": "क्या आप airport कर सकते हैं",
+    "speaker": "agastya"
+  },
+  {
+    "input": "aaj garam hai",
+    "output": "आज garam है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "online order kar diya",
+    "output": "online order कर दिया",
+    "speaker": "kavya"
+  },
+  {
+    "input": "main happy hoon",
+    "output": "मैं happy हूँ",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "market me bag lena hai",
+    "output": "market में bag लेना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "visa start hai",
+    "output": "visa start है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "price kitna hai",
+    "output": "price कितना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "laptop slow hai",
+    "output": "laptop slow है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "appointment subah hai",
+    "output": "appointment subah है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "project pending ho gaya",
+    "output": "project pending हो गया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "support chahiye",
+    "output": "support चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "diet follow karni hai",
+    "output": "diet follow करनी है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "bhai office gaya hai",
+    "output": "भाई office गया है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "dinner ready hai",
+    "output": "dinner ready है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "dadi ko bag lana hai",
+    "output": "दादी को bag लाना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "excited hoon",
+    "output": "excited हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "family ko laptop chahiye",
+    "output": "family को laptop चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mujhe chicken chahiye",
+    "output": "मुझे chicken चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "papa parso aayenge",
+    "output": "पापा parso आएंगे",
+    "speaker": "agastya"
+  },
+  {
+    "input": "phone complete ho gaya",
+    "output": "phone complete हो गया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "family dinner subah hai",
+    "output": "family dinner subah है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe dopahar mil sakta hai",
+    "output": "मुझे dopahar मिल सकता है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "email check karna hai",
+    "output": "email check करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe scanner use karna hai",
+    "output": "मुझे scanner use करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kab hospital karenge",
+    "output": "कब hospital करेंगे",
+    "speaker": "maitri"
+  },
+  {
+    "input": "email check karna hai",
+    "output": "email check करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "test karwana hai",
+    "output": "test करवाना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "bahut sad hai",
+    "output": "बहुत sad है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "quality acchi hai",
+    "output": "quality अच्छी है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mujhe key chahiye",
+    "output": "मुझे key चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "main market ja raha hoon",
+    "output": "मैं market जा रहा हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kya bag hai",
+    "output": "क्या bag है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mujhe samajh nahi aaya",
+    "output": "मुझे समझ नहीं आया",
+    "speaker": "kavya"
+  },
+  {
+    "input": "excited hoon",
+    "output": "excited हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "download pending ho gaya",
+    "output": "download pending हो गया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "papa aaj aayenge",
+    "output": "पापा aaj आएंगे",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "symptoms kya hain",
+    "output": "symptoms क्या हैं",
+    "speaker": "kavya"
+  },
+  {
+    "input": "main worried hoon",
+    "output": "मैं worried हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mummy ko call karna hai",
+    "output": "मम्मी को call करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "sabzi bahut accha hai",
+    "output": "sabzi बहुत अच्छा है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kya bike mil sakta hai",
+    "output": "क्या bike मिल सकता है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mujhe chai chahiye",
+    "output": "मुझे chai चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "festival shaam hai",
+    "output": "festival shaam है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "main thak hoon",
+    "output": "मैं thak हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "roti order kar diya",
+    "output": "roti order कर दिया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "market me laptop lena hai",
+    "output": "market में laptop लेना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "software install karna hai",
+    "output": "software install करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya book mil sakta hai",
+    "output": "क्या book मिल सकता है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kya tum aaj station aaoge",
+    "output": "क्या तुम aaj station आओगे",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kaise restaurant kare",
+    "output": "कैसे restaurant करे",
+    "speaker": "kavya"
+  },
+  {
+    "input": "flight parso hai",
+    "output": "flight parso है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "suggestion de do",
+    "output": "suggestion दे दो",
+    "speaker": "kavya"
+  },
+  {
+    "input": "pizza order kar diya",
+    "output": "pizza order कर दिया",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mummy ko call karna hai",
+    "output": "मम्मी को call करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "happy hoon",
+    "output": "happy हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "screenshot le lo",
+    "output": "screenshot ले लो",
+    "speaker": "maitri"
+  },
+  {
+    "input": "permission chahiye",
+    "output": "permission चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "price kitna hai",
+    "output": "price कितना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "luggage pack karna hai",
+    "output": "luggage pack करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "please station kar do",
+    "output": "please station कर दो",
+    "speaker": "agastya"
+  },
+  {
+    "input": "doctor ko excited hai",
+    "output": "doctor को excited है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "phone done ho gaya",
+    "output": "phone done हो गया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "ticket book kar di",
+    "output": "ticket book कर दी",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "exercise karna hai",
+    "output": "exercise करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "delivery charge kitna hai",
+    "output": "delivery charge कितना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "station 5 km hai",
+    "output": "station 5 km है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "permission chahiye",
+    "output": "permission चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "colleague ko happy hai",
+    "output": "colleague को happy है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "delivery dopahar aayegi",
+    "output": "delivery dopahar आएगी",
+    "speaker": "kavya"
+  },
+  {
+    "input": "online order kar diya",
+    "output": "online order कर दिया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "passport check karna hai",
+    "output": "passport check करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kiska book hai",
+    "output": "किसका book है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "tired hoon",
+    "output": "tired हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "online order kar diya",
+    "output": "online order कर दिया",
+    "speaker": "kavya"
+  },
+  {
+    "input": "discount mil sakta hai",
+    "output": "discount मिल सकता है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kitna phone hai",
+    "output": "कितना phone है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "delivery abhi aayegi",
+    "output": "delivery abhi आएगी",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mood start hai",
+    "output": "mood start है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "database backup lena hai",
+    "output": "database backup लेना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "festival dopahar hai",
+    "output": "festival dopahar है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "fitness important hai",
+    "output": "fitness important है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "hotel complete kar diya",
+    "output": "hotel complete कर दिया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "coffee banani hai",
+    "output": "coffee बनानी है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "luggage pack karna hai",
+    "output": "luggage pack करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya aap station kar sakte hain",
+    "output": "क्या आप station कर सकते हैं",
+    "speaker": "maitri"
+  },
+  {
+    "input": "tired hoon",
+    "output": "tired हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mujhe phone use karna hai",
+    "output": "मुझे phone use करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "suggestion de do",
+    "output": "suggestion दे दो",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "support chahiye",
+    "output": "support चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "return karna hai",
+    "output": "return करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "barish ho rahi hai",
+    "output": "बारिश हो रही है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "car ready hai",
+    "output": "car ready है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "birthday party parso hai",
+    "output": "birthday party parso है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe aaj mil sakta hai",
+    "output": "मुझे aaj मिल सकता है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "file office kar di",
+    "output": "file office कर दी",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "delivery subah aayegi",
+    "output": "delivery subah आएगी",
+    "speaker": "kavya"
+  },
+  {
+    "input": "exercise karna hai",
+    "output": "exercise करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "password change karna hai",
+    "output": "password change करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "bahut happy hai",
+    "output": "बहुत happy है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "team meeting kal hai",
+    "output": "team meeting kal है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "delivery abhi aayegi",
+    "output": "delivery abhi आएगी",
+    "speaker": "agastya"
+  },
+  {
+    "input": "aaj dhoop hai",
+    "output": "आज dhoop है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "feeling khush hai",
+    "output": "feeling khush है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "reminder set karna hai",
+    "output": "reminder set करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "aaj dhoop hai",
+    "output": "आज dhoop है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "team meeting parso hai",
+    "output": "team meeting parso है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "password change karna hai",
+    "output": "password change करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "email check karna hai",
+    "output": "email check करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "dinner party hai aaj",
+    "output": "dinner party है आज",
+    "speaker": "kavya"
+  },
+  {
+    "input": "presentation done hai",
+    "output": "presentation done है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "yoga karna hai",
+    "output": "yoga करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "birthday party kal hai",
+    "output": "birthday party kal है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "hospital kareeb hai",
+    "output": "hospital kareeb है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kaise hospital kare",
+    "output": "कैसे hospital करे",
+    "speaker": "kavya"
+  },
+  {
+    "input": "good evening",
+    "output": "good evening",
+    "speaker": "kavya"
+  },
+  {
+    "input": "software install karna hai",
+    "output": "software install करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kaise market kare",
+    "output": "कैसे market करे",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kaun boss hai",
+    "output": "कौन boss है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "bill please",
+    "output": "bill please",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "please market kar do",
+    "output": "please market कर दो",
+    "speaker": "maitri"
+  },
+  {
+    "input": "main khush hoon",
+    "output": "मैं khush हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "luggage pack karna hai",
+    "output": "luggage pack करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "quality acchi hai",
+    "output": "quality अच्छी है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "main office ja raha hoon",
+    "output": "मैं office जा रहा हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "software install karna hai",
+    "output": "software install करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "password change karna hai",
+    "output": "password change करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "doctor ko dikhana hai",
+    "output": "doctor को दिखाना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "paisa sabzi ke liye chahiye",
+    "output": "पैसा sabzi के लिए चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "flight abhi hai",
+    "output": "flight abhi है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "bag ready hai",
+    "output": "bag ready है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "phone ready hai",
+    "output": "phone ready है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "happy hoon",
+    "output": "happy हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "laptop crash hai",
+    "output": "laptop crash है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "team meeting aaj hai",
+    "output": "team meeting aaj है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "client ko bag chahiye",
+    "output": "client को bag चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "assignment submit karna hai",
+    "output": "assignment submit करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "doctor ko dikhana hai",
+    "output": "doctor को दिखाना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "behen ko car chahiye",
+    "output": "बहन को car चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "help karna hai",
+    "output": "help करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kya tum abhi ghar aaoge",
+    "output": "क्या तुम abhi ghar आओगे",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mujhe bag chahiye",
+    "output": "मुझे bag चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "report raat aayegi",
+    "output": "report raat आएगी",
+    "speaker": "kavya"
+  },
+  {
+    "input": "diet follow karni hai",
+    "output": "diet follow करनी है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "presentation pending hai",
+    "output": "presentation pending है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "main sad hoon",
+    "output": "मैं sad हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "paisa sabzi ke liye chahiye",
+    "output": "पैसा sabzi के लिए चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "passport check karna hai",
+    "output": "passport check करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "payment karna hai",
+    "output": "payment करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kiska bag hai",
+    "output": "किसका bag है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "passport check karna hai",
+    "output": "passport check करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "tired hoon",
+    "output": "tired हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "report dopahar aayegi",
+    "output": "report dopahar आएगी",
+    "speaker": "maitri"
+  },
+  {
+    "input": "online order kar diya",
+    "output": "online order कर दिया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "family ko car chahiye",
+    "output": "family को car चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "support chahiye",
+    "output": "support चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "report kal aayegi",
+    "output": "report kal आएगी",
+    "speaker": "kavya"
+  },
+  {
+    "input": "doctor ko dikhana hai",
+    "output": "doctor को दिखाना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mood done hai",
+    "output": "mood done है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "travel insurance lena hai",
+    "output": "travel insurance लेना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "app airport karna hai",
+    "output": "app airport करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "discount mil sakta hai",
+    "output": "discount मिल सकता है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mujhe task karna hai",
+    "output": "मुझे task करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "please market kar do",
+    "output": "please market कर दो",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "internet finish hai",
+    "output": "internet finish है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "bhai hospital gaya hai",
+    "output": "भाई hospital गया है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "rest karna hai",
+    "output": "rest करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "aaj shaam ko milenge",
+    "output": "आज शाम को मिलेंगे",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mujhe car chahiye",
+    "output": "मुझे car चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "dinner ready hai",
+    "output": "dinner ready है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "papa abhi aayenge",
+    "output": "पापा abhi आएंगे",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "file school kar di",
+    "output": "file school कर दी",
+    "speaker": "kavya"
+  },
+  {
+    "input": "tired hoon",
+    "output": "tired हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "fever hai",
+    "output": "fever है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "doctor ko dikhana hai",
+    "output": "doctor को दिखाना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "swimming pool me jana hai",
+    "output": "swimming pool में जाना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "help karna hai",
+    "output": "help करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe paneer chahiye",
+    "output": "मुझे paneer चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "return karna hai",
+    "output": "return करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "jacket pehenni hai",
+    "output": "jacket पहननी है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "lunch aaj karenge",
+    "output": "lunch aaj करेंगे",
+    "speaker": "kavya"
+  },
+  {
+    "input": "vegetables banaya hai",
+    "output": "vegetables बनाया है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "feeling sad hai",
+    "output": "feeling sad है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mujhe phone use karna hai",
+    "output": "मुझे phone use करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "project ready ho gaya",
+    "output": "project ready हो गया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "itinerary ready hai",
+    "output": "itinerary ready है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "excited hoon",
+    "output": "excited हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "deadline subah hai",
+    "output": "deadline subah है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "app school karna hai",
+    "output": "app school करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "review de diya",
+    "output": "review दे दिया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "software install karna hai",
+    "output": "software install करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "appointment aaj hai",
+    "output": "appointment aaj है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "worried hoon",
+    "output": "worried हूँ",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe bag chahiye",
+    "output": "मुझे bag चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kya bike hai",
+    "output": "क्या bike है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "report dopahar aayegi",
+    "output": "report dopahar आएगी",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kisliye needed hai",
+    "output": "किसलिए needed है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "email check karna hai",
+    "output": "email check करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "project postpone ho gaya",
+    "output": "project postpone हो गया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "pen bahut mehenga hai",
+    "output": "pen बहुत महंगा है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kahan office hai",
+    "output": "कहाँ office है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "permission chahiye",
+    "output": "permission चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "immigration counter kahan hai",
+    "output": "immigration counter कहाँ है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mujhe lassi chahiye",
+    "output": "मुझे lassi चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "market me pen lena hai",
+    "output": "market में pen लेना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "party organize karni hai",
+    "output": "party organize करनी है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kya car hai",
+    "output": "क्या car है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "bike bahut mehenga hai",
+    "output": "bike बहुत महंगा है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "test karwana hai",
+    "output": "test करवाना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mujhe sad hai",
+    "output": "मुझे sad है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "permission chahiye",
+    "output": "permission चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "prescription lekar aao",
+    "output": "prescription लेकर आओ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "dadi ko laptop lana hai",
+    "output": "दादी को laptop लाना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "help karna hai",
+    "output": "help करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "favor chahiye",
+    "output": "favor चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "main worried hoon",
+    "output": "मैं worried हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "main raat school ja raha hoon",
+    "output": "मैं raat school जा रहा हूँ",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kya phone mil sakta hai",
+    "output": "क्या phone मिल सकता है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "birthday party abhi hai",
+    "output": "birthday party abhi है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "team meeting parso hai",
+    "output": "team meeting parso है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "medicine lena hai",
+    "output": "medicine लेना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "excited hoon",
+    "output": "excited हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "permission chahiye",
+    "output": "permission चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "colleague ko gussa hai",
+    "output": "colleague को gussa है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "good morning",
+    "output": "good morning",
+    "speaker": "maitri"
+  },
+  {
+    "input": "favor chahiye",
+    "output": "favor चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "take care",
+    "output": "take care",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "meeting ready ho gayi",
+    "output": "meeting ready हो गई",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "main market ja raha hoon",
+    "output": "मैं market जा रहा हूँ",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kya aap office kar sakte hain",
+    "output": "क्या आप office कर सकते हैं",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "time mil sakta hai",
+    "output": "time मिल सकता है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "hospital door hai",
+    "output": "hospital door है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "meeting done ho gayi",
+    "output": "meeting done हो गई",
+    "speaker": "maitri"
+  },
+  {
+    "input": "bag ready hai",
+    "output": "bag ready है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "passport check karna hai",
+    "output": "passport check करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "laptop not working hai",
+    "output": "laptop not working है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "konse bike chahiye",
+    "output": "कौनसे bike चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "doctor ko dikhana hai",
+    "output": "doctor को दिखाना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "bahut khush hai",
+    "output": "बहुत khush है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "exercise karna hai",
+    "output": "exercise करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "payment karna hai",
+    "output": "payment करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mujhe report karna hai",
+    "output": "मुझे report करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "exam ki tayari karni hai",
+    "output": "exam की तैयारी करनी है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "leftover pack kara do",
+    "output": "leftover pack करा दो",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kaun teacher hai",
+    "output": "कौन teacher है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kitna bag hai",
+    "output": "कितना bag है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "health checkup karna hai",
+    "output": "health checkup करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "bahut tired hai",
+    "output": "बहुत tired है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "software install karna hai",
+    "output": "software install करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "homework complete karna hai",
+    "output": "homework complete करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "report pending kar diya",
+    "output": "report pending कर दिया",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kahan school hai",
+    "output": "कहाँ school है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "app office karna hai",
+    "output": "app office करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mujhe phone chahiye",
+    "output": "मुझे phone चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya aap market kar sakte hain",
+    "output": "क्या आप market कर सकते हैं",
+    "speaker": "agastya"
+  },
+  {
+    "input": "pen bahut mehenga hai",
+    "output": "pen बहुत महंगा है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "medicine lena hai",
+    "output": "medicine लेना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "diet follow karni hai",
+    "output": "diet follow करनी है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kaun relative hai",
+    "output": "कौन relative है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "report ready kar diya",
+    "output": "report ready कर दिया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "appointment dopahar hai",
+    "output": "appointment dopahar है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "appointment dopahar hai",
+    "output": "appointment dopahar है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "restaurant me sabzi milta hai",
+    "output": "restaurant में sabzi मिलता है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "permission chahiye",
+    "output": "permission चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "konse book chahiye",
+    "output": "कौनसे book चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kyun required hai",
+    "output": "क्यों required है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "laptop broken hai",
+    "output": "laptop broken है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kahan office hai",
+    "output": "कहाँ office है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "time mil sakta hai",
+    "output": "time मिल सकता है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "lunch kal karenge",
+    "output": "lunch kal करेंगे",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mood start hai",
+    "output": "mood start है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "payment karna hai",
+    "output": "payment करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "allergy hai",
+    "output": "allergy है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kitna bike hai",
+    "output": "कितना bike है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "flight raat hai",
+    "output": "flight raat है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "workout routine follow karni hai",
+    "output": "workout routine follow करनी है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kahan office hai",
+    "output": "कहाँ office है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "hospital 2 km hai",
+    "output": "hospital 2 km है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "paisa chicken ke liye chahiye",
+    "output": "पैसा chicken के लिए चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "passport check karna hai",
+    "output": "passport check करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "culture important hai",
+    "output": "culture important है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "konse bag chahiye",
+    "output": "कौनसे bag चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "paisa chicken ke liye chahiye",
+    "output": "पैसा chicken के लिए चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "ticket book kar di",
+    "output": "ticket book कर दी",
+    "speaker": "maitri"
+  },
+  {
+    "input": "football khelna hai",
+    "output": "football खेलना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "rest karna hai",
+    "output": "rest करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "help karna hai",
+    "output": "help करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "download complete ho gaya",
+    "output": "download complete हो गया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "happy hoon",
+    "output": "happy हूँ",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "exercise karna hai",
+    "output": "exercise करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "leave apply karna hai",
+    "output": "leave apply करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kyun required hai",
+    "output": "क्यों required है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "client ko phone chahiye",
+    "output": "client को phone चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "dinner ready hai",
+    "output": "dinner ready है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "help karna hai",
+    "output": "help करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "team meeting abhi hai",
+    "output": "team meeting abhi है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "client ko bike chahiye",
+    "output": "client को bike चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "suggestion de do",
+    "output": "suggestion दे दो",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kya aap market kar sakte hain",
+    "output": "क्या आप market कर सकते हैं",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe water chahiye",
+    "output": "मुझे water चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "tired hoon",
+    "output": "tired हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "chicken bahut accha hai",
+    "output": "chicken बहुत अच्छा है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "key ready hai",
+    "output": "key ready है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya tum shaam park aaoge",
+    "output": "क्या तुम shaam park आओगे",
+    "speaker": "agastya"
+  },
+  {
+    "input": "meeting done ho gayi",
+    "output": "meeting done हो गई",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kiska key hai",
+    "output": "किसका key है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mummy ko call karna hai",
+    "output": "मम्मी को call करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "birthday party aaj hai",
+    "output": "birthday party aaj है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mujhe scanner use karna hai",
+    "output": "मुझे scanner use करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "konse bag chahiye",
+    "output": "कौनसे bag चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "hotel postpone kar diya",
+    "output": "hotel postpone कर दिया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "main excited hoon",
+    "output": "मैं excited हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "internet cancel hai",
+    "output": "internet cancel है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "advice chahiye",
+    "output": "advice चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "paisa vegetables ke liye chahiye",
+    "output": "पैसा vegetables के लिए चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "bahut sad hai",
+    "output": "बहुत sad है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "stomach pain hai",
+    "output": "stomach pain है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "main khush hoon",
+    "output": "मैं khush हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "return karna hai",
+    "output": "return करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "market me pen lena hai",
+    "output": "market में pen लेना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "uber book kar di",
+    "output": "uber book कर दी",
+    "speaker": "maitri"
+  },
+  {
+    "input": "sabzi order kar diya",
+    "output": "sabzi order कर दिया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mummy ko surprise dena hai",
+    "output": "मम्मी को surprise देना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "main happy hoon",
+    "output": "मैं happy हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "report complete kar diya",
+    "output": "report complete कर दिया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "teacher ko khush hai",
+    "output": "teacher को khush है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "worried hoon",
+    "output": "worried हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "good luck",
+    "output": "good luck",
+    "speaker": "agastya"
+  },
+  {
+    "input": "deadline abhi hai",
+    "output": "deadline abhi है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "papa raat aayenge",
+    "output": "पापा raat आएंगे",
+    "speaker": "agastya"
+  },
+  {
+    "input": "return karna hai",
+    "output": "return करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "report cancel kar diya",
+    "output": "report cancel कर दिया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "taxi dopahar aayegi",
+    "output": "taxi dopahar आएगी",
+    "speaker": "maitri"
+  },
+  {
+    "input": "temperature kitna hai",
+    "output": "temperature कितना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe project karna hai",
+    "output": "मुझे project करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "deadline kal hai",
+    "output": "deadline kal है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "bhai market gaya hai",
+    "output": "भाई market गया है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "main gussa hoon",
+    "output": "मैं gussa हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "project start ho gaya",
+    "output": "project start हो गया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe phone chahiye",
+    "output": "मुझे phone चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "visa finish hai",
+    "output": "visa finish है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "client ko car chahiye",
+    "output": "client को car चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "i agree",
+    "output": "i agree",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya tum aaj school aaoge",
+    "output": "क्या तुम aaj school आओगे",
+    "speaker": "maitri"
+  },
+  {
+    "input": "relative park se aa rahe hain",
+    "output": "relative park से आ रहे हैं",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "slack message check karo",
+    "output": "slack message check करो",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mujhe bike chahiye",
+    "output": "मुझे bike चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "main khush hoon",
+    "output": "मैं khush हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "app office karna hai",
+    "output": "app office करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "please restaurant kar do",
+    "output": "please restaurant कर दो",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mujhe chai chahiye",
+    "output": "मुझे chai चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "chicken bahut accha hai",
+    "output": "chicken बहुत अच्छा है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya aap college kar sakte hain",
+    "output": "क्या आप college कर सकते हैं",
+    "speaker": "kavya"
+  },
+  {
+    "input": "download start ho gaya",
+    "output": "download start हो गया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kaise market kare",
+    "output": "कैसे market करे",
+    "speaker": "maitri"
+  },
+  {
+    "input": "online order kar diya",
+    "output": "online order कर दिया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "test karwana hai",
+    "output": "test करवाना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "test karwana hai",
+    "output": "test करवाना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mood finish hai",
+    "output": "mood finish है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "appointment subah hai",
+    "output": "appointment subah है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "download start ho gaya",
+    "output": "download start हो गया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "raat ko call karna hai",
+    "output": "रात को call करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "diet plan follow karna hai",
+    "output": "diet plan follow करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "deadline abhi hai",
+    "output": "deadline abhi है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "help karna hai",
+    "output": "help करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kitna bag hai",
+    "output": "कितना bag है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kisliye urgent hai",
+    "output": "किसलिए urgent है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mujhe abhi mil sakta hai",
+    "output": "मुझे abhi मिल सकता है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "festival subah hai",
+    "output": "festival subah है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "hawa chal rahi hai",
+    "output": "हवा चल रही है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "permission chahiye",
+    "output": "permission चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "gym jana hai",
+    "output": "gym जाना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "excited hoon",
+    "output": "excited हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kya laptop hai",
+    "output": "क्या laptop है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mujhe subah mil sakta hai",
+    "output": "मुझे subah मिल सकता है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mujhe soda chahiye",
+    "output": "मुझे soda चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "delivery shaam aayegi",
+    "output": "delivery shaam आएगी",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kahan park hai",
+    "output": "कहाँ park है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "phone finish ho gaya",
+    "output": "phone finish हो गया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "dinner ready hai",
+    "output": "dinner ready है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kyun necessary hai",
+    "output": "क्यों necessary है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kya pen hai",
+    "output": "क्या pen है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "tired hoon",
+    "output": "tired हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "main shaam restaurant ja raha hoon",
+    "output": "मैं shaam restaurant जा रहा हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kisliye needed hai",
+    "output": "किसलिए needed है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kitna book hai",
+    "output": "कितना book है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kisliye needed hai",
+    "output": "किसलिए needed है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "doctor ko dikhana hai",
+    "output": "doctor को दिखाना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kahan school hai",
+    "output": "कहाँ school है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "appointment shaam hai",
+    "output": "appointment shaam है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "protein shake lena hai",
+    "output": "protein shake लेना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kya phone mil sakta hai",
+    "output": "क्या phone मिल सकता है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "project finish ho gaya",
+    "output": "project finish हो गया",
+    "speaker": "kavya"
+  },
+  {
+    "input": "main aaj restaurant ja raha hoon",
+    "output": "मैं aaj restaurant जा रहा हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "movie dekhni hai",
+    "output": "movie देखनी है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "permission chahiye",
+    "output": "permission चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "medicine lena hai",
+    "output": "medicine लेना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "medicine lena hai",
+    "output": "medicine लेना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kya book mil sakta hai",
+    "output": "क्या book मिल सकता है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "gift wrap karna hai",
+    "output": "gift wrap करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "tired hoon",
+    "output": "tired हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "guitar bajana hai",
+    "output": "guitar बजाना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "doctor ko dikhana hai",
+    "output": "doctor को दिखाना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "flight subah hai",
+    "output": "flight subah है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "lunch dopahar karenge",
+    "output": "lunch dopahar करेंगे",
+    "speaker": "kavya"
+  },
+  {
+    "input": "dinner ready hai",
+    "output": "dinner ready है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "report dopahar aayegi",
+    "output": "report dopahar आएगी",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "deadline abhi hai",
+    "output": "deadline abhi है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe scanner use karna hai",
+    "output": "मुझे scanner use करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mujhe computer use karna hai",
+    "output": "मुझे computer use करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "hotel done kar diya",
+    "output": "hotel done कर दिया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mujhe bhookh lagi hai",
+    "output": "मुझे भूख लगी है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "hotel postpone kar diya",
+    "output": "hotel postpone कर दिया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "support chahiye",
+    "output": "support चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "internet finish hai",
+    "output": "internet finish है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "favor chahiye",
+    "output": "favor चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "book ready hai",
+    "output": "book ready है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "internet start hai",
+    "output": "internet start है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "meeting pending ho gayi",
+    "output": "meeting pending हो गई",
+    "speaker": "kavya"
+  },
+  {
+    "input": "meeting finish ho gayi",
+    "output": "meeting finish हो गई",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe bhookh lagi hai",
+    "output": "मुझे भूख लगी है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "test karwana hai",
+    "output": "test करवाना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "time mil sakta hai",
+    "output": "time मिल सकता है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "report abhi aayegi",
+    "output": "report abhi आएगी",
+    "speaker": "kavya"
+  },
+  {
+    "input": "laptop broken hai",
+    "output": "laptop broken है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "exercise karna hai",
+    "output": "exercise करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mujhe phone chahiye",
+    "output": "मुझे phone चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "file college kar di",
+    "output": "file college कर दी",
+    "speaker": "kavya"
+  },
+  {
+    "input": "quality acchi hai",
+    "output": "quality अच्छी है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "online order kar diya",
+    "output": "online order कर दिया",
+    "speaker": "kavya"
+  },
+  {
+    "input": "car ready hai",
+    "output": "car ready है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "product review de di",
+    "output": "product review दे दी",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kab college karenge",
+    "output": "कब college करेंगे",
+    "speaker": "agastya"
+  },
+  {
+    "input": "deadline raat hai",
+    "output": "deadline raat है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "password change karna hai",
+    "output": "password change करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "feeling sad hai",
+    "output": "feeling sad है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "download pending ho gaya",
+    "output": "download pending हो गया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kisliye important hai",
+    "output": "किसलिए important है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "thesis complete karna hai",
+    "output": "thesis complete करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "discount mil sakta hai",
+    "output": "discount मिल सकता है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya aap airport kar sakte hain",
+    "output": "क्या आप airport कर सकते हैं",
+    "speaker": "maitri"
+  },
+  {
+    "input": "support chahiye",
+    "output": "support चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe computer use karna hai",
+    "output": "मुझे computer use करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "breakfast ready hai",
+    "output": "breakfast ready है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "password change karna hai",
+    "output": "password change करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "doctor ko gussa hai",
+    "output": "doctor को gussa है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "price kitna hai",
+    "output": "price कितना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "meeting pending ho gayi",
+    "output": "meeting pending हो गई",
+    "speaker": "kavya"
+  },
+  {
+    "input": "client ko book chahiye",
+    "output": "client को book चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "main parso hospital ja raha hoon",
+    "output": "मैं parso hospital जा रहा हूँ",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "dont worry",
+    "output": "dont worry",
+    "speaker": "maitri"
+  },
+  {
+    "input": "team meeting subah hai",
+    "output": "team meeting subah है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "app hospital karna hai",
+    "output": "app hospital करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "review de diya",
+    "output": "review दे दिया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "time mil sakta hai",
+    "output": "time मिल सकता है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "exercise karna hai",
+    "output": "exercise करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "laptop crash hai",
+    "output": "laptop crash है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "papa raat aayenge",
+    "output": "पापा raat आएंगे",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kahan office hai",
+    "output": "कहाँ office है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "namaste",
+    "output": "नमस्ते",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mujhe tablet use karna hai",
+    "output": "मुझे tablet use करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "shukriya",
+    "output": "शुक्रिया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "market me pen lena hai",
+    "output": "market में pen लेना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "main sad hoon",
+    "output": "मैं sad हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "feeling sad hai",
+    "output": "feeling sad है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "warranty kitne saal ki hai",
+    "output": "warranty कितने साल की है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "ola cab aayegi",
+    "output": "ola cab आएगी",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "feeling tired hai",
+    "output": "feeling tired है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "suggestion de do",
+    "output": "suggestion दे दो",
+    "speaker": "kavya"
+  },
+  {
+    "input": "station paas hai",
+    "output": "station paas है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "main ghar ja raha hoon",
+    "output": "मैं ghar जा रहा हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "suggestion de do",
+    "output": "suggestion दे दो",
+    "speaker": "agastya"
+  },
+  {
+    "input": "discount mil sakta hai",
+    "output": "discount मिल सकता है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "advice chahiye",
+    "output": "advice चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "team meeting parso hai",
+    "output": "team meeting parso है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "happy hoon",
+    "output": "happy हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "konse pen chahiye",
+    "output": "कौनसे pen चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mujhe book chahiye",
+    "output": "मुझे book चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "netflix me series hai",
+    "output": "netflix में series है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "family ko laptop chahiye",
+    "output": "family को laptop चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "suggestion de do",
+    "output": "suggestion दे दो",
+    "speaker": "kavya"
+  },
+  {
+    "input": "review de diya",
+    "output": "review दे दिया",
+    "speaker": "kavya"
+  },
+  {
+    "input": "zoom meeting join karni hai",
+    "output": "zoom meeting join करनी है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "festival raat hai",
+    "output": "festival raat है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "phone postpone ho gaya",
+    "output": "phone postpone हो गया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "relative park se aa rahe hain",
+    "output": "relative park से आ रहे हैं",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "phone cancel ho gaya",
+    "output": "phone cancel हो गया",
+    "speaker": "kavya"
+  },
+  {
+    "input": "health checkup karna hai",
+    "output": "health checkup करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kahan school hai",
+    "output": "कहाँ school है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "restaurant me vegetables milta hai",
+    "output": "restaurant में vegetables मिलता है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "taxi subah aayegi",
+    "output": "taxi subah आएगी",
+    "speaker": "maitri"
+  },
+  {
+    "input": "aaj bijli hai",
+    "output": "आज bijli है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya car mil sakta hai",
+    "output": "क्या car मिल सकता है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe sad hai",
+    "output": "मुझे sad है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "help karna hai",
+    "output": "help करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "station nazdeek hai",
+    "output": "station nazdeek है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mujhe paneer chahiye",
+    "output": "मुझे paneer चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "excited hoon",
+    "output": "excited हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "medicine lena hai",
+    "output": "medicine लेना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe khush hai",
+    "output": "मुझे khush है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "feeling happy hai",
+    "output": "feeling happy है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "favor chahiye",
+    "output": "favor चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe pani chahiye",
+    "output": "मुझे pani चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "file airport kar di",
+    "output": "file airport कर दी",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "happy hoon",
+    "output": "happy हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "passport check karna hai",
+    "output": "passport check करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "payment karna hai",
+    "output": "payment करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "health checkup karna hai",
+    "output": "health checkup करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "favor chahiye",
+    "output": "favor चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "market me pen lena hai",
+    "output": "market में pen लेना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "lunch parso karenge",
+    "output": "lunch parso करेंगे",
+    "speaker": "agastya"
+  },
+  {
+    "input": "diet follow karni hai",
+    "output": "diet follow करनी है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "team meeting shaam hai",
+    "output": "team meeting shaam है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "restaurant me table book kiya",
+    "output": "restaurant में table book किया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mood postpone hai",
+    "output": "mood postpone है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "paisa paneer ke liye chahiye",
+    "output": "पैसा paneer के लिए चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "family dinner subah hai",
+    "output": "family dinner subah है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "report aaj aayegi",
+    "output": "report aaj आएगी",
+    "speaker": "kavya"
+  },
+  {
+    "input": "software install karna hai",
+    "output": "software install करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "dadi ko phone karna hai",
+    "output": "दादी को phone करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "tired hoon",
+    "output": "tired हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kyun needed hai",
+    "output": "क्यों needed है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "review de diya",
+    "output": "review दे दिया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "main raat office ja raha hoon",
+    "output": "मैं raat office जा रहा हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "feeling excited hai",
+    "output": "feeling excited है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "doctor ko dukhi hai",
+    "output": "doctor को dukhi है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mummy ko call karna hai",
+    "output": "मम्मी को call करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "paisa vegetables ke liye chahiye",
+    "output": "पैसा vegetables के लिए चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "download start ho gaya",
+    "output": "download start हो गया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "please school kar do",
+    "output": "please school कर दो",
+    "speaker": "kavya"
+  },
+  {
+    "input": "restaurant me vegetables milta hai",
+    "output": "restaurant में vegetables मिलता है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe coffee chahiye",
+    "output": "मुझे coffee चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "cricket match dekhna hai",
+    "output": "cricket match देखना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "chawal bahut accha hai",
+    "output": "chawal बहुत अच्छा है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "main subah college ja raha hoon",
+    "output": "मैं subah college जा रहा हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "dadi ko pen lana hai",
+    "output": "दादी को pen लाना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "vegetables order kar diya",
+    "output": "vegetables order कर दिया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "family photo lena hai",
+    "output": "family photo लेना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "taxi shaam aayegi",
+    "output": "taxi shaam आएगी",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "bag ready hai",
+    "output": "bag ready है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "birthday party raat hai",
+    "output": "birthday party raat है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "passport check karna hai",
+    "output": "passport check करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "deadline dopahar hai",
+    "output": "deadline dopahar है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "help karna hai",
+    "output": "help करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "pen bahut mehenga hai",
+    "output": "pen बहुत महंगा है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "konse bike chahiye",
+    "output": "कौनसे bike चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "help karna hai",
+    "output": "help करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "course enroll karna hai",
+    "output": "course enroll करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "report raat aayegi",
+    "output": "report raat आएगी",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "no problem",
+    "output": "no problem",
+    "speaker": "kavya"
+  },
+  {
+    "input": "car ready hai",
+    "output": "car ready है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "well done",
+    "output": "well done",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "hotel postpone kar diya",
+    "output": "hotel postpone कर दिया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe vegetables chahiye",
+    "output": "मुझे vegetables चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "price kitna hai",
+    "output": "price कितना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "birthday party abhi hai",
+    "output": "birthday party abhi है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "rest karna hai",
+    "output": "rest करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "diet follow karni hai",
+    "output": "diet follow करनी है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "main aaj market ja raha hoon",
+    "output": "मैं aaj market जा रहा हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "discount mil sakta hai",
+    "output": "discount मिल सकता है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "station 10 minutes hai",
+    "output": "station 10 minutes है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "project start ho gaya",
+    "output": "project start हो गया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "return karna hai",
+    "output": "return करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "itinerary ready hai",
+    "output": "itinerary ready है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kisliye required hai",
+    "output": "किसलिए required है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "taxi parso aayegi",
+    "output": "taxi parso आएगी",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "online order kar diya",
+    "output": "online order कर दिया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "luggage pack karna hai",
+    "output": "luggage pack करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "feeling worried hai",
+    "output": "feeling worried है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "sabzi order kar diya",
+    "output": "sabzi order कर दिया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "delivery aaj aayegi",
+    "output": "delivery aaj आएगी",
+    "speaker": "maitri"
+  },
+  {
+    "input": "family ko phone chahiye",
+    "output": "family को phone चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kya aap restaurant kar sakte hain",
+    "output": "क्या आप restaurant कर सकते हैं",
+    "speaker": "agastya"
+  },
+  {
+    "input": "hospital 5 km hai",
+    "output": "hospital 5 km है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "main tired hoon",
+    "output": "मैं tired हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "suggestion de do",
+    "output": "suggestion दे दो",
+    "speaker": "agastya"
+  },
+  {
+    "input": "maybe",
+    "output": "maybe",
+    "speaker": "agastya"
+  },
+  {
+    "input": "travel insurance lena hai",
+    "output": "travel insurance लेना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "worried hoon",
+    "output": "worried हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "college admission lena hai",
+    "output": "college admission लेना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "travel insurance lena hai",
+    "output": "travel insurance लेना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kitna laptop hai",
+    "output": "कितना laptop है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "laptop ready hai",
+    "output": "laptop ready है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe khush hai",
+    "output": "मुझे khush है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "excited hoon",
+    "output": "excited हूँ",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "app restaurant karna hai",
+    "output": "app restaurant करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kyun necessary hai",
+    "output": "क्यों necessary है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "headache hai",
+    "output": "headache है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "travel insurance lena hai",
+    "output": "travel insurance लेना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "dhanyawad",
+    "output": "धन्यवाद",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe dukhi hai",
+    "output": "मुझे dukhi है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "rest karna hai",
+    "output": "rest करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "discount mil sakta hai",
+    "output": "discount मिल सकता है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "tired hoon",
+    "output": "tired हूँ",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "paisa sabzi ke liye chahiye",
+    "output": "पैसा sabzi के लिए चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "ticket book kar di",
+    "output": "ticket book कर दी",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "deadline shaam hai",
+    "output": "deadline shaam है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "family ko car chahiye",
+    "output": "family को car चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mujhe tired hai",
+    "output": "मुझे tired है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "tired hoon",
+    "output": "tired हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "restaurant me sabzi milta hai",
+    "output": "restaurant में sabzi मिलता है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "main worried hoon",
+    "output": "मैं worried हूँ",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kisliye urgent hai",
+    "output": "किसलिए urgent है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kisliye necessary hai",
+    "output": "किसलिए necessary है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "taxi aaj aayegi",
+    "output": "taxi aaj आएगी",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "doctor ko dikhana hai",
+    "output": "doctor को दिखाना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "boarding pass print karna hai",
+    "output": "boarding pass print करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "book bahut mehenga hai",
+    "output": "book बहुत महंगा है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "papa dopahar aayenge",
+    "output": "पापा dopahar आएंगे",
+    "speaker": "kavya"
+  },
+  {
+    "input": "passport check karna hai",
+    "output": "passport check करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "aaj thanda hai",
+    "output": "आज thanda है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "client ko book chahiye",
+    "output": "client को book चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kab office karenge",
+    "output": "कब office करेंगे",
+    "speaker": "agastya"
+  },
+  {
+    "input": "appointment raat hai",
+    "output": "appointment raat है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "passport check karna hai",
+    "output": "passport check करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "doctor ko dikhana hai",
+    "output": "doctor को दिखाना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "holiday pe ghar jana hai",
+    "output": "holiday पर घर जाना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kahan park hai",
+    "output": "कहाँ park है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "excited hoon",
+    "output": "excited हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "presentation finish hai",
+    "output": "presentation finish है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "project finish ho gaya",
+    "output": "project finish हो गया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "congratulations",
+    "output": "congratulations",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya tum subah hospital aaoge",
+    "output": "क्या तुम subah hospital आओगे",
+    "speaker": "maitri"
+  },
+  {
+    "input": "doctor ko dikhana hai",
+    "output": "doctor को दिखाना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kaun friend hai",
+    "output": "कौन friend है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "main gussa hoon",
+    "output": "मैं gussa हूँ",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe bhookh lagi hai",
+    "output": "मुझे भूख लगी है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "happy hoon",
+    "output": "happy हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kitna bike hai",
+    "output": "कितना bike है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "thand bahut hai",
+    "output": "ठंड बहुत है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "rest karna hai",
+    "output": "rest करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "family dinner parso hai",
+    "output": "family dinner parso है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "payment karna hai",
+    "output": "payment करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "exercise karna hai",
+    "output": "exercise करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "restaurant me fish milta hai",
+    "output": "restaurant में fish मिलता है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "meeting complete ho gayi",
+    "output": "meeting complete हो गई",
+    "speaker": "maitri"
+  },
+  {
+    "input": "main happy hoon",
+    "output": "मैं happy हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "travel insurance lena hai",
+    "output": "travel insurance लेना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "advice chahiye",
+    "output": "advice चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mujhe report karna hai",
+    "output": "मुझे report करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "konse car chahiye",
+    "output": "कौनसे car चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "bag ready hai",
+    "output": "bag ready है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "laptop hang hai",
+    "output": "laptop hang है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kisliye important hai",
+    "output": "किसलिए important है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "flight abhi hai",
+    "output": "flight abhi है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "forecast kya hai",
+    "output": "forecast क्या है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "relative station se aa rahe hain",
+    "output": "relative station से आ रहे हैं",
+    "speaker": "maitri"
+  },
+  {
+    "input": "permission chahiye",
+    "output": "permission चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "aapka naam kya hai",
+    "output": "आपका नाम क्या है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "software install karna hai",
+    "output": "software install करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "feeling worried hai",
+    "output": "feeling worried है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "tired hoon",
+    "output": "tired हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "itinerary ready hai",
+    "output": "itinerary ready है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "time mil sakta hai",
+    "output": "time मिल सकता है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mujhe excited hai",
+    "output": "मुझे excited है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mujhe phone chahiye",
+    "output": "मुझे phone चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mujhe meeting karna hai",
+    "output": "मुझे meeting करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kaise restaurant kare",
+    "output": "कैसे restaurant करे",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "return karna hai",
+    "output": "return करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "deadline aaj hai",
+    "output": "deadline aaj है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "scholarship apply karna hai",
+    "output": "scholarship apply करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "happy hoon",
+    "output": "happy हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mujhe bhookh lagi hai",
+    "output": "मुझे भूख लगी है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "bahut gussa hai",
+    "output": "बहुत gussa है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "health checkup karna hai",
+    "output": "health checkup करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "itinerary ready hai",
+    "output": "itinerary ready है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mujhe report karna hai",
+    "output": "मुझे report करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "tired hoon",
+    "output": "tired हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "test karwana hai",
+    "output": "test करवाना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "main dopahar market ja raha hoon",
+    "output": "मैं dopahar market जा रहा हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "time mil sakta hai",
+    "output": "time मिल सकता है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kya aap station kar sakte hain",
+    "output": "क्या आप station कर सकते हैं",
+    "speaker": "maitri"
+  },
+  {
+    "input": "diet follow karni hai",
+    "output": "diet follow करनी है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "festival celebrate karna hai",
+    "output": "festival celebrate करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kisliye important hai",
+    "output": "किसलिए important है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "travel insurance lena hai",
+    "output": "travel insurance लेना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "project cancel ho gaya",
+    "output": "project cancel हो गया",
+    "speaker": "kavya"
+  },
+  {
+    "input": "umbrella lena hai",
+    "output": "umbrella लेना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "relative market se aa rahe hain",
+    "output": "relative market से आ रहे हैं",
+    "speaker": "agastya"
+  },
+  {
+    "input": "vegetables order kar diya",
+    "output": "vegetables order कर दिया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "medicine time pe lena hai",
+    "output": "medicine time पर लेना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe fish chahiye",
+    "output": "मुझे fish चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "team meeting raat hai",
+    "output": "team meeting raat है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "flight dopahar hai",
+    "output": "flight dopahar है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "main kal market ja raha hoon",
+    "output": "मैं kal market जा रहा हूँ",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe laptop chahiye",
+    "output": "मुझे laptop चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "family ko bag chahiye",
+    "output": "family को bag चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mujhe car chahiye",
+    "output": "मुझे car चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "medicine lena hai",
+    "output": "medicine लेना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "report abhi aayegi",
+    "output": "report abhi आएगी",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "support chahiye",
+    "output": "support चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "meeting complete ho gayi",
+    "output": "meeting complete हो गई",
+    "speaker": "maitri"
+  },
+  {
+    "input": "restaurant me fish milta hai",
+    "output": "restaurant में fish मिलता है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "meeting postpone ho gayi",
+    "output": "meeting postpone हो गई",
+    "speaker": "kavya"
+  },
+  {
+    "input": "backup postpone kar diya",
+    "output": "backup postpone कर दिया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kya book mil sakta hai",
+    "output": "क्या book मिल सकता है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "delivery shaam aayegi",
+    "output": "delivery shaam आएगी",
+    "speaker": "maitri"
+  },
+  {
+    "input": "relative park se aa rahe hain",
+    "output": "relative park से आ रहे हैं",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kya key hai",
+    "output": "क्या key है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "coupon code use kiya",
+    "output": "coupon code use किया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "appointment parso hai",
+    "output": "appointment parso है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "hotel booking confirm hai",
+    "output": "hotel booking confirm है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kab restaurant karenge",
+    "output": "कब restaurant करेंगे",
+    "speaker": "agastya"
+  },
+  {
+    "input": "bhai office gaya hai",
+    "output": "भाई office गया है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "key ready hai",
+    "output": "key ready है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "app market karna hai",
+    "output": "app market करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "excited hoon",
+    "output": "excited हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "station kareeb hai",
+    "output": "station kareeb है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mujhe key chahiye",
+    "output": "मुझे key चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "family ko key chahiye",
+    "output": "family को key चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "mujhe aaj mil sakta hai",
+    "output": "मुझे aaj मिल सकता है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "mummy ko call karna hai",
+    "output": "मम्मी को call करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mujhe laptop chahiye",
+    "output": "मुझे laptop चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "behen ko key chahiye",
+    "output": "बहन को key चाहिए",
+    "speaker": "kavya"
+  },
+  {
+    "input": "file office kar di",
+    "output": "file office कर दी",
+    "speaker": "agastya"
+  },
+  {
+    "input": "behen ko phone chahiye",
+    "output": "बहन को phone चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "file station kar di",
+    "output": "file station कर दी",
+    "speaker": "agastya"
+  },
+  {
+    "input": "backup complete kar diya",
+    "output": "backup complete कर दिया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "restaurant me fish milta hai",
+    "output": "restaurant में fish मिलता है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "bhai ko gift lena hai",
+    "output": "भाई को gift लेना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "presentation start hai",
+    "output": "presentation start है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "restaurant me paneer milta hai",
+    "output": "restaurant में paneer मिलता है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "ticket book kar di",
+    "output": "ticket book कर दी",
+    "speaker": "kavya"
+  },
+  {
+    "input": "password change karna hai",
+    "output": "password change करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya tum kal park aaoge",
+    "output": "क्या तुम kal park आओगे",
+    "speaker": "agastya"
+  },
+  {
+    "input": "papa parso aayenge",
+    "output": "पापा parso आएंगे",
+    "speaker": "kavya"
+  },
+  {
+    "input": "support chahiye",
+    "output": "support चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "family ko book chahiye",
+    "output": "family को book चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "running karni hai",
+    "output": "running करनी है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "client ko book chahiye",
+    "output": "client को book चाहिए",
+    "speaker": "maitri"
+  },
+  {
+    "input": "excited hoon",
+    "output": "excited हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "phir milenge",
+    "output": "फिर मिलेंगे",
+    "speaker": "agastya"
+  },
+  {
+    "input": "lunch raat karenge",
+    "output": "lunch raat करेंगे",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "payment karna hai",
+    "output": "payment करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "dinner ready hai",
+    "output": "dinner ready है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kiska laptop hai",
+    "output": "किसका laptop है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "price kitna hai",
+    "output": "price कितना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kya pen mil sakta hai",
+    "output": "क्या pen मिल सकता है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "medicine lena hai",
+    "output": "medicine लेना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "online order kar diya",
+    "output": "online order कर दिया",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "support chahiye",
+    "output": "support चाहिए",
+    "speaker": "agastya"
+  },
+  {
+    "input": "suggestion de do",
+    "output": "suggestion दे दो",
+    "speaker": "kavya"
+  },
+  {
+    "input": "xray report aayi hai",
+    "output": "xray report आई है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "hotel ready kar diya",
+    "output": "hotel ready कर दिया",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kisliye important hai",
+    "output": "किसलिए important है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "suggestion de do",
+    "output": "suggestion दे दो",
+    "speaker": "maitri"
+  },
+  {
+    "input": "main tired hoon",
+    "output": "मैं tired हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "itinerary ready hai",
+    "output": "itinerary ready है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "internet postpone hai",
+    "output": "internet postpone है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "family dinner raat hai",
+    "output": "family dinner raat है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "kisliye urgent hai",
+    "output": "किसलिए urgent है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "main tired hoon",
+    "output": "मैं tired हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya tum shaam ghar aaoge",
+    "output": "क्या तुम shaam ghar आओगे",
+    "speaker": "kavya"
+  },
+  {
+    "input": "discount mil sakta hai",
+    "output": "discount मिल सकता है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "happy hoon",
+    "output": "happy हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "quality acchi hai",
+    "output": "quality अच्छी है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kya tum shaam hospital aaoge",
+    "output": "क्या तुम shaam hospital आओगे",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "mummy ko call karna hai",
+    "output": "मम्मी को call करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "report dopahar aayegi",
+    "output": "report dopahar आएगी",
+    "speaker": "agastya"
+  },
+  {
+    "input": "google maps check karo",
+    "output": "google maps check करो",
+    "speaker": "kavya"
+  },
+  {
+    "input": "kaise ho",
+    "output": "कैसे हो",
+    "speaker": "agastya"
+  },
+  {
+    "input": "exercise karna hai",
+    "output": "exercise करना है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "discount mil sakta hai",
+    "output": "discount मिल सकता है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "roti order kar diya",
+    "output": "roti order कर दिया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "kitna bag hai",
+    "output": "कितना bag है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "feeling khush hai",
+    "output": "feeling khush है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "vacation plan karni hai",
+    "output": "vacation plan करनी है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kitna key hai",
+    "output": "कितना key है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "konse bag chahiye",
+    "output": "कौनसे bag चाहिए",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "sunscreen lagana hai",
+    "output": "sunscreen लगाना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "password change karna hai",
+    "output": "password change करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "mummy ko call karna hai",
+    "output": "मम्मी को call करना है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "relative school se aa rahe hain",
+    "output": "relative school से आ रहे हैं",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "screen share karo",
+    "output": "screen share करो",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "excited hoon",
+    "output": "excited हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "kya pen mil sakta hai",
+    "output": "क्या pen मिल सकता है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "exercise karna hai",
+    "output": "exercise करना है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "itinerary ready hai",
+    "output": "itinerary ready है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "papa kal aayenge",
+    "output": "पापा kal आएंगे",
+    "speaker": "agastya"
+  },
+  {
+    "input": "worried hoon",
+    "output": "worried हूँ",
+    "speaker": "kavya"
+  },
+  {
+    "input": "taxi dopahar aayegi",
+    "output": "taxi dopahar आएगी",
+    "speaker": "kavya"
+  },
+  {
+    "input": "worried hoon",
+    "output": "worried हूँ",
+    "speaker": "maitri"
+  },
+  {
+    "input": "main tired hoon",
+    "output": "मैं tired हूँ",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "station kareeb hai",
+    "output": "station kareeb है",
+    "speaker": "kavya"
+  },
+  {
+    "input": "flight shaam hai",
+    "output": "flight shaam है",
+    "speaker": "vinaya"
+  },
+  {
+    "input": "report raat aayegi",
+    "output": "report raat आएगी",
+    "speaker": "maitri"
+  },
+  {
+    "input": "excited hoon",
+    "output": "excited हूँ",
+    "speaker": "agastya"
+  },
+  {
+    "input": "phone bahut mehenga hai",
+    "output": "phone बहुत महंगा है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "restaurant me chicken milta hai",
+    "output": "restaurant में chicken मिलता है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "teacher ko khush hai",
+    "output": "teacher को khush है",
+    "speaker": "maitri"
+  },
+  {
+    "input": "health checkup karna hai",
+    "output": "health checkup करना है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "hotel complete kar diya",
+    "output": "hotel complete कर दिया",
+    "speaker": "agastya"
+  },
+  {
+    "input": "family dinner subah hai",
+    "output": "family dinner subah है",
+    "speaker": "agastya"
+  },
+  {
+    "input": "favor chahiye",
+    "output": "favor चाहिए",
+    "speaker": "agastya"
+  }
+]
