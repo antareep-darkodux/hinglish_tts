@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>TTS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Text-To-Speech</h1>
+     
+
+      <form id="tts-form">
+        <label for="speaker">Select a voice</label>
+        <select id="speaker" name="speaker">
+          {% for sid, label in speakers.items() %}
+          <option value="{{ sid }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+
+        <label for="text">Enter text</label>
+        <textarea
+          id="text"
+          name="text"
+          rows="5"
+          placeholder="Type your message here. Both Hindi (Devanagari) and English are supported."
+          required
+        ></textarea>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="streaming-mode" checked />
+          <span>Streaming mode (play audio as it's generated)</span>
+        </label>
+
+        <label for="streaming-method" id="streaming-method-label" style="display: none;">
+          Streaming Method
+        </label>
+        <select id="streaming-method" name="streaming-method" style="display: none;">
+          <option value="simple">Simple (Recommended - Most Reliable)</option>
+          <option value="token_by_token">Token-by-Token (Lowest Latency)</option>
+        </select>
+
+        <label for="buffer-size" id="buffer-size-label" style="display: none;">
+          Buffer Size (chunks)
+        </label>
+        <select id="buffer-size" name="buffer-size" style="display: none;">
+          <option value="1">1 chunk (Lowest latency, may have gaps)</option>
+          <option value="2" selected>2 chunks (Default)</option>
+          <option value="3">3 chunks</option>
+          <option value="4">4 chunks</option>
+          <option value="5">5 chunks</option>
+          <option value="6">6 chunks</option>
+          <option value="7">7 chunks</option>
+          <option value="10">10 chunks (Very safe)</option>
+        </select>
+
+        <label for="initial-buffer-size" id="initial-buffer-size-label" style="display: none;">
+          Initial Buffer Size (chunks)
+        </label>
+        <select id="initial-buffer-size" name="initial-buffer-size" style="display: none;">
+          <option value="1">1 chunk (Start immediately)</option>
+          <option value="2" selected>2 chunks (Default)</option>
+          <option value="3">3 chunks</option>
+          <option value="4">4 chunks</option>
+          <option value="5">5 chunks</option>
+          <option value="6">6 chunks</option>
+          <option value="7">7 chunks</option>
+          <option value="10">10 chunks</option>
+          <option value="15">15 chunks (Very safe for slow generation)</option>
+          <option value="20">20 chunks (Maximum safety)</option>
+        </select>
+
+        <button type="submit" id="submit-button">Generate Speech</button>
+      </form>
+
+      <section aria-live="polite" id="status" class="status"></section>
+
+      <section class="player">
+        <h2>Playback</h2>
+        <audio id="audio-player" controls></audio>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>

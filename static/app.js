@@ -5,6 +5,12 @@ const audioPlayer = document.getElementById("audio-player");
 const statusEl = document.getElementById("status");
 const submitButton = document.getElementById("submit-button");
 const streamingModeCheckbox = document.getElementById("streaming-mode");
+const streamingMethodSelect = document.getElementById("streaming-method");
+const streamingMethodLabel = document.getElementById("streaming-method-label");
+const bufferSizeSelect = document.getElementById("buffer-size");
+const bufferSizeLabel = document.getElementById("buffer-size-label");
+const initialBufferSizeSelect = document.getElementById("initial-buffer-size");
+const initialBufferSizeLabel = document.getElementById("initial-buffer-size-label");
 
 async function fetchSpeakers() {
   try {
@@ -31,11 +37,43 @@ function setStatus(message, type = "") {
   statusEl.className = `status ${type}`.trim();
 }
 
+// Show/hide streaming options based on streaming mode checkbox
+streamingModeCheckbox.addEventListener("change", function() {
+  if (this.checked) {
+    streamingMethodSelect.style.display = "block";
+    streamingMethodLabel.style.display = "block";
+    bufferSizeSelect.style.display = "block";
+    bufferSizeLabel.style.display = "block";
+    initialBufferSizeSelect.style.display = "block";
+    initialBufferSizeLabel.style.display = "block";
+  } else {
+    streamingMethodSelect.style.display = "none";
+    streamingMethodLabel.style.display = "none";
+    bufferSizeSelect.style.display = "none";
+    bufferSizeLabel.style.display = "none";
+    initialBufferSizeSelect.style.display = "none";
+    initialBufferSizeLabel.style.display = "none";
+  }
+});
+
+// Initialize visibility on page load
+if (streamingModeCheckbox.checked) {
+  streamingMethodSelect.style.display = "block";
+  streamingMethodLabel.style.display = "block";
+  bufferSizeSelect.style.display = "block";
+  bufferSizeLabel.style.display = "block";
+  initialBufferSizeSelect.style.display = "block";
+  initialBufferSizeLabel.style.display = "block";
+}
+
 async function generateSpeech(event) {
   event.preventDefault();
   const text = textInput.value.trim();
   const speaker = speakerSelect.value;
   const useStreaming = streamingModeCheckbox.checked;
+  const streamingMethod = streamingMethodSelect.value;
+  const bufferSize = parseInt(bufferSizeSelect.value, 10) || 2;  // Default 2
+  const initialBufferSize = parseInt(initialBufferSizeSelect.value, 10) || 2;  // Default 2
 
   if (!text) {
     setStatus("Please enter some text before generating audio.", "error");
@@ -49,7 +87,7 @@ async function generateSpeech(event) {
 
   try {
     if (useStreaming) {
-      await generateSpeechStreaming(text, speaker);
+      await generateSpeechStreaming(text, speaker, streamingMethod, bufferSize, initialBufferSize);
     } else {
       await generateSpeechNonStreaming(text, speaker);
     }
@@ -86,26 +124,34 @@ async function generateSpeechNonStreaming(text, speaker) {
   setStatus("Speech generated. Enjoy!", "success");
 }
 
-async function generateSpeechStreaming(text, speaker) {
+async function generateSpeechStreaming(text, speaker, streamingMethod = "simple", bufferSize = 2, initialBufferSize = 2) {
   // Initialize Web Audio API for streaming playback
   const audioContext = new (window.AudioContext || window.webkitAudioContext)();
   let chunkIndex = 0;
   let sampleRate = 24000; // Default, will be updated from metadata
   
-  // ONE-CHUNK LOOKAHEAD BUFFER: Wait for next chunk before playing current one
-  // This ensures smooth playback: chunk N is played only when chunk N+1 arrives
-  const chunkBuffer = []; // Buffer to hold chunks: [current, next]
+  // DYNAMIC MULTI-CHUNK BUFFER: Buffer size is configurable from frontend
+  // Same approach for both base and finetuned models
+  // Default: bufferSize=2, initialBufferSize=2
+  const MIN_BUFFER_CHUNKS = bufferSize; // Start playing when we have this many chunks buffered (after initial)
+  const INITIAL_BUFFER_CHUNKS = initialBufferSize; // Wait for this many chunks before starting playback
+  // For buffer size 1, we play immediately. For larger buffers, maintain (bufferSize - 1) to allow new chunks
+  const TARGET_BUFFER_CHUNKS = bufferSize === 1 ? 0 : bufferSize - 1; // Maintain buffer at this level
+  const chunkBuffer = []; // Buffer to hold chunks
   let nextScheduledTime = null;
   let isPlaying = false;
   let scheduledChunkCount = 0; // Track how many chunks we've scheduled
   let totalSamples = 0;
+  let initialBuffering = true; // Track if we're in initial buffering phase
+  
+  console.log(`🎚️ Using buffer size: ${bufferSize} chunks, initial buffer: ${INITIAL_BUFFER_CHUNKS} chunks (min: ${MIN_BUFFER_CHUNKS}, target: ${TARGET_BUFFER_CHUNKS})`);
 
   const response = await fetch("/api/tts/stream", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ text, speaker }),
+    body: JSON.stringify({ text, speaker, streaming_mode: streamingMethod }),
   });
 
   if (!response.ok) {
@@ -145,7 +191,7 @@ async function generateSpeechStreaming(text, speaker) {
       chunkIndex++;
       totalSamples += numSamples;
       
-      // ONE-CHUNK LOOKAHEAD: Add chunk to buffer
+      // MULTI-CHUNK BUFFER: Add chunk to buffer
       chunkBuffer.push({ 
         buffer: audioBuffer, 
         duration: chunkDuration, 
@@ -153,28 +199,39 @@ async function generateSpeechStreaming(text, speaker) {
         index: chunkIndex 
       });
       
-      // ONE-CHUNK LOOKAHEAD: If we have at least 2 chunks, play the first one
-      // This ensures: chunk N is played only when chunk N+1 arrives
-      if (chunkBuffer.length >= 2) {
-        // Play the first chunk in buffer (chunk N)
-        const chunkToPlay = chunkBuffer.shift(); // Remove from buffer
-        
+      // MULTI-CHUNK BUFFER: Start playing when we have enough chunks buffered
+      // This eliminates gaps by ensuring continuous playback
+      // Use larger initial buffer to handle slow generation at the start
+      const requiredBuffer = initialBuffering ? INITIAL_BUFFER_CHUNKS : MIN_BUFFER_CHUNKS;
+      
+      if (chunkBuffer.length >= requiredBuffer) {
         if (!isPlaying) {
           // Start playing for the first time
           isPlaying = true;
+          initialBuffering = false; // Exit initial buffering phase
           // Initialize nextScheduledTime for perfect sequential timing
           const now = audioContext.currentTime;
           nextScheduledTime = now + 0.05;
-          console.log(`🎵 Started playback with lookahead buffer (chunk ${chunkToPlay.index} ready, chunk ${chunkBuffer[0].index} buffered) at ${now.toFixed(3)}s`);
+          console.log(`🎵 Started playback with ${chunkBuffer.length} chunks buffered (initial buffer: ${INITIAL_BUFFER_CHUNKS}) at ${now.toFixed(3)}s`);
         }
         
-        // Schedule the chunk to play with perfect timing
-        // CRITICAL: scheduleChunk will handle continuous timing and update nextScheduledTime
-        scheduleChunk(chunkToPlay.buffer, chunkToPlay.duration);
-        scheduledChunkCount++;
-      } else if (chunkBuffer.length === 1) {
-        // First chunk arrived - wait for second chunk before playing
-        console.log(`⏳ Chunk ${chunkIndex} buffered, waiting for next chunk before playback...`);
+        // CONSERVATIVE SCHEDULING: Only schedule ONE chunk per new chunk arrival
+        // This prevents draining the buffer too quickly when chunks arrive slowly
+        // We maintain the buffer at TARGET_BUFFER_CHUNKS by scheduling only when we exceed it
+        if (chunkBuffer.length > TARGET_BUFFER_CHUNKS) {
+          const chunkToPlay = chunkBuffer.shift();
+          scheduleChunk(chunkToPlay.buffer, chunkToPlay.duration);
+          scheduledChunkCount++;
+          
+          // Log buffer status for debugging
+          if (chunkIndex <= 10 || chunkIndex % 20 === 0) {
+            console.log(`📊 Chunk ${chunkIndex}: Buffer=${chunkBuffer.length}, Scheduled=${scheduledChunkCount}`);
+          }
+        }
+      } else {
+        // Still buffering - wait for more chunks
+        const bufferType = initialBuffering ? "initial" : "min";
+        console.log(`⏳ Chunk ${chunkIndex} buffered (${chunkBuffer.length}/${requiredBuffer} chunks, ${bufferType} buffer), waiting...`);
       }
       
       const bufferedDuration = totalSamples / sampleRate;
@@ -283,13 +340,13 @@ async function generateSpeechStreaming(text, speaker) {
     }
 
     // Handle any remaining chunks in buffer after stream ends
-    // With one-chunk lookahead, we need to play the last chunk
+    // Play all remaining chunks
     if (chunkBuffer.length > 0) {
       if (!isPlaying) {
-        // If we never started playing (only 1 chunk received), play it now
+        // If we never started playing, start now
         isPlaying = true;
         nextScheduledTime = audioContext.currentTime + 0.05;
-        console.log(`🎵 Starting playback with final chunk (only 1 chunk received)`);
+        console.log(`🎵 Starting playback with ${chunkBuffer.length} remaining chunks`);
       }
       
       // Play all remaining chunks in buffer
