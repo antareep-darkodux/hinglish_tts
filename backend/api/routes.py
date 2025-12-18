@@ -20,7 +20,7 @@ def register_routes(app):
     
     @app.get("/")
     def index():
-        return render_template("../frontend/templates/index.html", speakers=SPEAKERS)
+        return render_template("index.html", speakers=SPEAKERS)
 
     @app.get("/api/speakers")
     def get_speakers():
@@ -130,7 +130,7 @@ def register_routes(app):
                     audio_generator = generate_speech_streaming_simple(transliterated_text, speaker)
 
                 last_yield_time = time.time()
-                logger.info("Starting streaming...", "time :", last_yield_time)
+                logger.info(f"Starting streaming... time: {last_yield_time}")
                 for audio_chunk in audio_generator:
                     chunk_count += 1
                     total_samples += len(audio_chunk)

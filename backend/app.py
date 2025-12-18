@@ -2,6 +2,7 @@
 
 import logging
 import os
+import time
 
 from flask import Flask
 
@@ -38,8 +39,14 @@ root_logger.addHandler(console_handler)
 logger = logging.getLogger(__name__)
 logger.info(f"📝 Logging to file: {log_file}")
 
-# Create Flask app
-app = Flask(__name__)
+# Create Flask app with correct template and static folders
+# Templates are in frontend/templates, static files in frontend/static
+app = Flask(
+    __name__,
+    template_folder=os.path.join(os.path.dirname(__file__), "..", "frontend", "templates"),
+    static_folder=os.path.join(os.path.dirname(__file__), "..", "frontend", "static"),
+    static_url_path="/static"
+)
 
 # Load ML models before starting the server
 logger.info("Initializing ML models...")

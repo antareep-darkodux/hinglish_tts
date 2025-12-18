@@ -87,31 +87,6 @@ def load_models():
         reserved = torch.cuda.memory_reserved(0) / 1e9
         logger.info(f"GPU Memory after model load: {allocated:.2f} GB allocated, {reserved:.2f} GB reserved")
         logger.info(f"GPU Utilization: {allocated/gpu_memory*100:.1f}% of total GPU memory")
-        
-    else:
-        # CPU fallback
-        torch_dtype = torch.float32
-        if adapter_path:
-            logger.info(f"Loading base model: {base_model_id}")
-            _model = AutoModelForCausalLM.from_pretrained(
-                base_model_id,
-                torch_dtype=torch_dtype,
-                device_map=None,
-                trust_remote_code=True,
-            )
-            logger.info(f"Loading PEFT adapter from: {adapter_path}")
-            _model = PeftModel.from_pretrained(_model, adapter_path)
-            # Merge adapter weights for faster inference (reduces overhead during generation)
-            logger.info("Merging PEFT adapter weights for faster inference...")
-            _model = _model.merge_and_unload()
-            logger.info("✅ PEFT adapter merged successfully")
-        else:
-            _model = AutoModelForCausalLM.from_pretrained(
-                MODEL_ID,
-                torch_dtype=torch_dtype,
-                device_map=None,
-                trust_remote_code=True,
-            )
 
     if not torch.cuda.is_available():
         _model = _model.to(_device)

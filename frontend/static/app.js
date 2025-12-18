@@ -66,20 +66,31 @@ if (streamingModeCheckbox.checked) {
   initialBufferSizeLabel.style.display = "block";
 }
 
+// Global flag to prevent concurrent requests
+let isGenerating = false;
+
 async function generateSpeech(event) {
   event.preventDefault();
+  
+  // Prevent concurrent requests - critical for GPU performance
+  if (isGenerating) {
+    console.log("Request already in progress, ignoring");
+    return;
+  }
+  
   const text = textInput.value.trim();
   const speaker = speakerSelect.value;
   const useStreaming = streamingModeCheckbox.checked;
   const streamingMethod = streamingMethodSelect.value;
-  const bufferSize = parseInt(bufferSizeSelect.value, 10) || 2;  // Default 2
-  const initialBufferSize = parseInt(initialBufferSizeSelect.value, 10) || 2;  // Default 2
+  const bufferSize = parseInt(bufferSizeSelect.value, 10) || 3;  // Default 3
+  const initialBufferSize = parseInt(initialBufferSizeSelect.value, 10) || 8;  // Default 8 for smooth playback on slow hardware
 
   if (!text) {
     setStatus("Please enter some text before generating audio.", "error");
     return;
   }
 
+  isGenerating = true;
   setStatus(useStreaming 
     ? "Generating and streaming speech…" 
     : "Generating speech… this can take a bit on first run.");
@@ -95,6 +106,7 @@ async function generateSpeech(event) {
     console.error("TTS generation failed", error);
     setStatus(error.message, "error");
   } finally {
+    isGenerating = false;
     submitButton.disabled = false;
   }
 }
@@ -130,21 +142,14 @@ async function generateSpeechStreaming(text, speaker, streamingMethod = "simple"
   let chunkIndex = 0;
   let sampleRate = 24000; // Default, will be updated from metadata
   
-  // DYNAMIC MULTI-CHUNK BUFFER: Buffer size is configurable from frontend
-  // Same approach for both base and finetuned models
-  // Default: bufferSize=2, initialBufferSize=2
-  const MIN_BUFFER_CHUNKS = bufferSize; // Start playing when we have this many chunks buffered (after initial)
-  const INITIAL_BUFFER_CHUNKS = initialBufferSize; // Wait for this many chunks before starting playback
-  // For buffer size 1, we play immediately. For larger buffers, maintain (bufferSize - 1) to allow new chunks
-  const TARGET_BUFFER_CHUNKS = bufferSize === 1 ? 0 : bufferSize - 1; // Maintain buffer at this level
-  const chunkBuffer = []; // Buffer to hold chunks
+  // Simple streaming - no buffering, start playing immediately
   let nextScheduledTime = null;
   let isPlaying = false;
-  let scheduledChunkCount = 0; // Track how many chunks we've scheduled
+  let scheduledChunkCount = 0;
   let totalSamples = 0;
-  let initialBuffering = true; // Track if we're in initial buffering phase
+  let streamComplete = false;
   
-  console.log(`🎚️ Using buffer size: ${bufferSize} chunks, initial buffer: ${INITIAL_BUFFER_CHUNKS} chunks (min: ${MIN_BUFFER_CHUNKS}, target: ${TARGET_BUFFER_CHUNKS})`);
+  console.log(`🎵 Streaming mode: No buffering - starting playback immediately`);
 
   const response = await fetch("/api/tts/stream", {
     method: "POST",
@@ -180,7 +185,7 @@ async function generateSpeechStreaming(text, speaker, streamingMethod = "simple"
   const decoder = new TextDecoder();
   let textBuffer = "";
 
-  // Function to add audio chunk with one-chunk lookahead buffering
+  // Function to add audio chunk - play immediately, no buffering
   function addAudioChunk(audioData, numSamples) {
     try {
       // Create AudioBuffer
@@ -191,51 +196,20 @@ async function generateSpeechStreaming(text, speaker, streamingMethod = "simple"
       chunkIndex++;
       totalSamples += numSamples;
       
-      // MULTI-CHUNK BUFFER: Add chunk to buffer
-      chunkBuffer.push({ 
-        buffer: audioBuffer, 
-        duration: chunkDuration, 
-        samples: numSamples,
-        index: chunkIndex 
-      });
-      
-      // MULTI-CHUNK BUFFER: Start playing when we have enough chunks buffered
-      // This eliminates gaps by ensuring continuous playback
-      // Use larger initial buffer to handle slow generation at the start
-      const requiredBuffer = initialBuffering ? INITIAL_BUFFER_CHUNKS : MIN_BUFFER_CHUNKS;
-      
-      if (chunkBuffer.length >= requiredBuffer) {
-        if (!isPlaying) {
-          // Start playing for the first time
-          isPlaying = true;
-          initialBuffering = false; // Exit initial buffering phase
-          // Initialize nextScheduledTime for perfect sequential timing
-          const now = audioContext.currentTime;
-          nextScheduledTime = now + 0.05;
-          console.log(`🎵 Started playback with ${chunkBuffer.length} chunks buffered (initial buffer: ${INITIAL_BUFFER_CHUNKS}) at ${now.toFixed(3)}s`);
-        }
-        
-        // CONSERVATIVE SCHEDULING: Only schedule ONE chunk per new chunk arrival
-        // This prevents draining the buffer too quickly when chunks arrive slowly
-        // We maintain the buffer at TARGET_BUFFER_CHUNKS by scheduling only when we exceed it
-        if (chunkBuffer.length > TARGET_BUFFER_CHUNKS) {
-          const chunkToPlay = chunkBuffer.shift();
-          scheduleChunk(chunkToPlay.buffer, chunkToPlay.duration);
-          scheduledChunkCount++;
-          
-          // Log buffer status for debugging
-          if (chunkIndex <= 10 || chunkIndex % 20 === 0) {
-            console.log(`📊 Chunk ${chunkIndex}: Buffer=${chunkBuffer.length}, Scheduled=${scheduledChunkCount}`);
-          }
-        }
-      } else {
-        // Still buffering - wait for more chunks
-        const bufferType = initialBuffering ? "initial" : "min";
-        console.log(`⏳ Chunk ${chunkIndex} buffered (${chunkBuffer.length}/${requiredBuffer} chunks, ${bufferType} buffer), waiting...`);
+      // Start playing immediately on first chunk
+      if (!isPlaying) {
+        isPlaying = true;
+        nextScheduledTime = audioContext.currentTime + 0.05;
+        console.log(`🎵 Starting playback immediately with chunk ${chunkIndex}`);
       }
       
-      const bufferedDuration = totalSamples / sampleRate;
-      setStatus(`Streaming audio… (chunk ${chunkIndex}, ${bufferedDuration.toFixed(1)}s)`);
+      // Schedule chunk for playback
+      scheduleChunk(audioBuffer, chunkDuration);
+      scheduledChunkCount++;
+      
+      // Update status
+      const totalAudio = totalSamples / sampleRate;
+      setStatus(`Playing: ${scheduledChunkCount} chunks (${totalAudio.toFixed(1)}s total)`);
     } catch (error) {
       console.warn("Failed to add audio chunk:", error);
     }
@@ -339,26 +313,12 @@ async function generateSpeechStreaming(text, speaker, streamingMethod = "simple"
       }
     }
 
-    // Handle any remaining chunks in buffer after stream ends
-    // Play all remaining chunks
-    if (chunkBuffer.length > 0) {
-      if (!isPlaying) {
-        // If we never started playing, start now
-        isPlaying = true;
-        nextScheduledTime = audioContext.currentTime + 0.05;
-        console.log(`🎵 Starting playback with ${chunkBuffer.length} remaining chunks`);
-      }
-      
-      // Play all remaining chunks in buffer
-      while (chunkBuffer.length > 0) {
-        const chunkToPlay = chunkBuffer.shift();
-        scheduleChunk(chunkToPlay.buffer, chunkToPlay.duration);
-        scheduledChunkCount++;
-      }
-    }
+    // Stream complete
+    streamComplete = true;
     
     if (chunkIndex > 0) {
-      setStatus(`Playing ${chunkIndex} chunks (${(totalSamples / sampleRate).toFixed(1)}s)`, "success");
+      const totalDuration = (totalSamples / sampleRate).toFixed(1);
+      setStatus(`Stream complete: ${totalDuration}s audio played`, "success");
     } else {
       setStatus("No audio chunks received", "error");
     }

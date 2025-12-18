@@ -42,33 +42,24 @@
         </select>
 
         <label for="buffer-size" id="buffer-size-label" style="display: none;">
-          Buffer Size (chunks)
+          Playback Buffer (chunks to keep ready)
         </label>
         <select id="buffer-size" name="buffer-size" style="display: none;">
-          <option value="1">1 chunk (Lowest latency, may have gaps)</option>
-          <option value="2" selected>2 chunks (Default)</option>
-          <option value="3">3 chunks</option>
+          <option value="2">2 chunks</option>
+          <option value="3" selected>3 chunks (Recommended)</option>
           <option value="4">4 chunks</option>
           <option value="5">5 chunks</option>
-          <option value="6">6 chunks</option>
-          <option value="7">7 chunks</option>
-          <option value="10">10 chunks (Very safe)</option>
         </select>
 
         <label for="initial-buffer-size" id="initial-buffer-size-label" style="display: none;">
-          Initial Buffer Size (chunks)
+          Initial Buffer (wait before playing)
         </label>
         <select id="initial-buffer-size" name="initial-buffer-size" style="display: none;">
-          <option value="1">1 chunk (Start immediately)</option>
-          <option value="2" selected>2 chunks (Default)</option>
-          <option value="3">3 chunks</option>
-          <option value="4">4 chunks</option>
-          <option value="5">5 chunks</option>
-          <option value="6">6 chunks</option>
-          <option value="7">7 chunks</option>
-          <option value="10">10 chunks</option>
-          <option value="15">15 chunks (Very safe for slow generation)</option>
-          <option value="20">20 chunks (Maximum safety)</option>
+          <option value="4">4 chunks (~2s delay)</option>
+          <option value="5">5 chunks (~2.5s delay)</option>
+          <option value="6">6 chunks (~3s delay)</option>
+          <option value="8" selected>8 chunks (~4s delay, smooth)</option>
+          <option value="10">10 chunks (~5s delay, safest)</option>
         </select>
 
         <button type="submit" id="submit-button">Generate Speech</button>
