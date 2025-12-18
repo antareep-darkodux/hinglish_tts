@@ -11,13 +11,32 @@ from api.routes import register_routes
 # Set PyTorch memory allocation settings
 os.environ["PYTORCH_ALLOC_CONF"] = "expandable_segments:True,max_split_size_mb:128"
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
+# Configure logging to both console and file
+log_dir = "logs"
+os.makedirs(log_dir, exist_ok=True)
+log_file = os.path.join(log_dir, f"app_{time.strftime('%Y%m%d_%H%M%S')}.log")
+
+# Create formatters
+formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+
+# File handler - writes to file
+file_handler = logging.FileHandler(log_file, encoding='utf-8')
+file_handler.setLevel(logging.DEBUG)  # Log everything to file
+file_handler.setFormatter(formatter)
+
+# Console handler - writes to terminal
+console_handler = logging.StreamHandler()
+console_handler.setLevel(logging.INFO)  # Only INFO and above to console
+console_handler.setFormatter(formatter)
+
+# Configure root logger
+root_logger = logging.getLogger()
+root_logger.setLevel(logging.DEBUG)
+root_logger.addHandler(file_handler)
+root_logger.addHandler(console_handler)
+
 logger = logging.getLogger(__name__)
-logger.setLevel(logging.INFO)
+logger.info(f"📝 Logging to file: {log_file}")
 
 # Create Flask app
 app = Flask(__name__)

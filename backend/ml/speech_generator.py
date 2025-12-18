@@ -49,6 +49,8 @@ def _decode_snac_tokens(snac_tokens: List[int], snac_model) -> np.ndarray:
 
     usable_length = (len(snac_tokens) // TOKENS_PER_STEP) * TOKENS_PER_STEP
     if usable_length != len(snac_tokens):
+        discarded = len(snac_tokens) - usable_length
+        logger.warning(f"⚠️ Discarding {discarded} tokens (have {len(snac_tokens)}, using {usable_length}) - this may cause audio breaks!")
         snac_tokens = snac_tokens[:usable_length]
 
     if not snac_tokens or len(snac_tokens) % TOKENS_PER_STEP != 0:
@@ -160,6 +162,8 @@ def generate_speech_streaming_simple(text: str, speaker: str) -> Generator[np.nd
                 eos_token_id=END_OF_SPEECH_TOKEN,
             )
             batch_time = time.time() - batch_start
+
+            logger.info(f"Batch generation took {batch_time:.3f}s")
             
             # Extract new tokens
             new_tokens = output[0][current_ids.shape[1]:].tolist()
@@ -189,7 +193,10 @@ def generate_speech_streaming_simple(text: str, speaker: str) -> Generator[np.nd
             
             # Extract SNAC tokens and add to buffer
             batch_snac_tokens = [t for t in new_tokens if token_min <= t < token_max]
+            if batch_snac_tokens:
+                logger.debug(f"Iteration {iteration}: Extracted {len(batch_snac_tokens)} SNAC tokens from {len(new_tokens)} total tokens")
             snac_buffer.extend(batch_snac_tokens)
+            logger.debug(f"Buffer now has {len(snac_buffer)} tokens ({len(snac_buffer) // TOKENS_PER_STEP} complete chunks, {len(snac_buffer) % TOKENS_PER_STEP} remainder)")
             
             # Decode all complete chunks from buffer and yield them quickly
             # This minimizes delays between chunk arrivals for smoother playback
@@ -203,6 +210,23 @@ def generate_speech_streaming_simple(text: str, speaker: str) -> Generator[np.nd
                     decode_start = time.time()
                     audio_chunk = _decode_snac_tokens(chunk_tokens, snac_model)
                     decode_time = time.time() - decode_start
+                    
+                    # Validate audio chunk before yielding
+                    if audio_chunk is None or len(audio_chunk) == 0:
+                        logger.error(f"❌ CRITICAL: Empty audio chunk from {len(chunk_tokens)} tokens! This will cause audio breaks!")
+                        logger.error(f"Token IDs: {chunk_tokens[:14]}...")  # Log first few tokens
+                        # Don't skip - this is a critical error that needs investigation
+                        # Instead, create silence to prevent breaks
+                        audio_chunk = np.zeros(int(SAMPLE_RATE * 0.1), dtype=np.float32)  # 100ms silence
+                        logger.warning(f"Replaced with {len(audio_chunk)} samples of silence")
+                    
+                    # Ensure audio is valid (no NaN, Inf, or invalid values)
+                    if np.any(np.isnan(audio_chunk)) or np.any(np.isinf(audio_chunk)):
+                        logger.warning(f"Audio chunk contains NaN/Inf, fixing...")
+                        audio_chunk = np.nan_to_num(audio_chunk, nan=0.0, posinf=1.0, neginf=-1.0)
+                    
+                    # Ensure audio is in valid range
+                    audio_chunk = np.clip(audio_chunk, -1.0, 1.0)
                     
                     chunk_count += 1
                     audio_duration = len(audio_chunk) / SAMPLE_RATE
@@ -220,7 +244,30 @@ def generate_speech_streaming_simple(text: str, speaker: str) -> Generator[np.nd
                     chunks_to_yield.append(audio_chunk)
                     
                 except Exception as e:
-                    logger.error(f"Decode failed: {e}")
+                    logger.error(f"❌ CRITICAL: Decode failed for {len(chunk_tokens)} tokens: {e}", exc_info=True)
+                    logger.error(f"Token IDs that failed: {chunk_tokens[:14]}...")  # Log first few tokens
+                    # CRITICAL: Don't skip - this causes audio breaks!
+                    # Instead, try to decode with error recovery or create silence
+                    try:
+                        # Try decoding with just the first complete window if we have enough
+                        if len(chunk_tokens) >= TOKENS_PER_STEP:
+                            logger.warning(f"Attempting recovery decode with first {TOKENS_PER_STEP} tokens")
+                            audio_chunk = _decode_snac_tokens(chunk_tokens[:TOKENS_PER_STEP], snac_model)
+                            if audio_chunk is not None and len(audio_chunk) > 0:
+                                audio_chunk = np.clip(audio_chunk, -1.0, 1.0)
+                                chunks_to_yield.append(audio_chunk)
+                                logger.info(f"Recovery decode succeeded, yielded {len(audio_chunk)} samples")
+                            else:
+                                raise ValueError("Recovery decode produced empty audio")
+                        else:
+                            raise ValueError("Not enough tokens for recovery")
+                    except Exception as recovery_error:
+                        logger.error(f"Recovery decode also failed: {recovery_error}")
+                        # Last resort: create silence to prevent breaks
+                        silence_duration = 0.1  # 100ms
+                        audio_chunk = np.zeros(int(SAMPLE_RATE * silence_duration), dtype=np.float32)
+                        chunks_to_yield.append(audio_chunk)
+                        logger.warning(f"Created {len(audio_chunk)} samples of silence to prevent break")
             
             # Yield all decoded chunks in quick succession
             for audio_chunk in chunks_to_yield:
@@ -233,17 +280,34 @@ def generate_speech_streaming_simple(text: str, speaker: str) -> Generator[np.nd
                 break
         
         # Decode any remaining tokens in buffer
-        if len(snac_buffer) >= TOKENS_PER_STEP:
-            usable = (len(snac_buffer) // TOKENS_PER_STEP) * TOKENS_PER_STEP
-            if usable > 0:
-                try:
-                    audio_chunk = _decode_snac_tokens(snac_buffer[:usable], snac_model)
-                    chunk_count += 1
-                    audio_duration = len(audio_chunk) / SAMPLE_RATE
-                    logger.info(f"Final chunk {chunk_count}: {audio_duration:.3f}s audio")
-                    yield audio_chunk
-                except Exception as e:
-                    logger.error(f"Final decode error: {e}")
+        if len(snac_buffer) > 0:
+            if len(snac_buffer) >= TOKENS_PER_STEP:
+                usable = (len(snac_buffer) // TOKENS_PER_STEP) * TOKENS_PER_STEP
+                if usable > 0:
+                    try:
+                        audio_chunk = _decode_snac_tokens(snac_buffer[:usable], snac_model)
+                        
+                        # Validate final chunk
+                        if audio_chunk is not None and len(audio_chunk) > 0:
+                            # Ensure audio is valid
+                            if np.any(np.isnan(audio_chunk)) or np.any(np.isinf(audio_chunk)):
+                                audio_chunk = np.nan_to_num(audio_chunk, nan=0.0, posinf=1.0, neginf=-1.0)
+                            audio_chunk = np.clip(audio_chunk, -1.0, 1.0)
+                            
+                            chunk_count += 1
+                            audio_duration = len(audio_chunk) / SAMPLE_RATE
+                            logger.info(f"Final chunk {chunk_count}: {audio_duration:.3f}s audio")
+                            yield audio_chunk
+                        else:
+                            logger.error(f"❌ Final chunk is empty from {usable} tokens - this will cause audio breaks!")
+                    except Exception as e:
+                        logger.error(f"❌ Final decode error: {e}", exc_info=True)
+                        logger.error(f"Failed tokens: {snac_buffer[:14]}...")
+            else:
+                # Have tokens but not enough for a complete chunk
+                remainder = len(snac_buffer)
+                logger.warning(f"⚠️ {remainder} tokens remaining in buffer (need {TOKENS_PER_STEP}) - these will be lost and cause audio breaks!")
+                logger.warning(f"Remaining tokens: {snac_buffer}")
     
     total_time = time.time() - start_time
     logger.info(
