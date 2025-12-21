@@ -1,8 +1,10 @@
 """Speech generation functions for TTS."""
 
 import logging
+import queue
+import threading
 import time
-from typing import Generator, List
+from typing import Generator, List, Optional
 
 import numpy as np
 import torch
@@ -105,10 +107,10 @@ def _decode_snac_tokens(snac_tokens: List[int], snac_model) -> np.ndarray:
 
 
 def generate_speech_streaming_simple(text: str, speaker: str) -> Generator[np.ndarray, None, None]:
-    """Stream audio chunks with low latency.
+    """Stream audio chunks with low latency using parallel generation and decoding.
     
-    Generates tokens in small batches for faster time-to-first-chunk,
-    decodes and yields audio as soon as possible.
+    Generates tokens in small batches while decoding happens in parallel,
+    providing faster time-to-first-chunk and better throughput.
     
     Args:
         text: Input text to synthesize
@@ -137,100 +139,187 @@ def generate_speech_streaming_simple(text: str, speaker: str) -> Generator[np.nd
     DECODE_THRESHOLD = TOKENS_PER_STEP * DECODE_WINDOWS
     MAX_TOKENS = 2000
     
+    # Queues for parallel processing
+    token_queue: queue.Queue = queue.Queue(maxsize=10)  # Buffer up to 10 chunks
+    audio_queue: queue.Queue = queue.Queue()
+    generation_done = threading.Event()
+    decoder_done = threading.Event()
+    decoder_error: Optional[Exception] = None
+    
     snac_buffer: List[int] = []
     total_tokens = 0
     chunk_count = 0
     
-    logger.info(f"Starting streaming TTS | Speaker: '{speaker}' | Text: {len(text)} chars")
+    logger.info(f"Starting parallel streaming TTS | Speaker: '{speaker}' | Text: {len(text)} chars")
     start_time = time.time()
     
-    with torch.inference_mode():
-        while total_tokens < MAX_TOKENS:
-            # Generate small batch of tokens for low latency
-            output = model.generate(
-                current_ids,
-                max_new_tokens=BATCH_SIZE,
-                do_sample=False,
-                use_cache=True,
-                pad_token_id=pad_token_id,
-                eos_token_id=END_OF_SPEECH_TOKEN,
-            )
-            
-            # Handle different return types from model.generate()
-            if isinstance(output, torch.Tensor):
-                output_tensor = output
-            elif isinstance(output, (tuple, list)) and len(output) > 0:
-                output_tensor = output[0]
-            else:
-                raise ValueError(f"Unexpected output type: {type(output)}")
-            
-            # Extract new tokens
-            new_tokens = output_tensor[0, current_ids.shape[1]:].tolist()
-            
-            if not new_tokens:
-                logger.warning("No new tokens generated")
-                break
-            
-            total_tokens += len(new_tokens)
-            
-            # Debug: Log first batch of tokens to see what model is generating
-            if total_tokens <= 100:
-                logger.info(f"Generated tokens (first 20): {new_tokens[:20]}")
-                logger.info(f"Token range for SNAC: [{token_min}, {token_max})")
-            
-            # Check for EOS token
-            eos_found = False
-            for i, tid in enumerate(new_tokens):
-                if tid in [END_OF_SPEECH_TOKEN, END_OF_AI_TOKEN]:
-                    new_tokens = new_tokens[:i]
-                    eos_found = True
-                    logger.info(f"EOS token found at position {i}")
+    def decoder_worker():
+        """Worker thread that continuously decodes tokens from the queue."""
+        nonlocal decoder_error
+        try:
+            while True:
+                # Check if we should continue: generation not done OR queue has items
+                if generation_done.is_set() and token_queue.empty():
                     break
-            
-            # Extract SNAC tokens (audio codes)
-            snac_tokens = [t for t in new_tokens if token_min <= t < token_max]
-            
-            # Debug: Log if no SNAC tokens found
-            if not snac_tokens and new_tokens:
-                non_snac = [t for t in new_tokens if not (token_min <= t < token_max)]
-                logger.warning(f"No SNAC tokens in batch! Sample non-SNAC tokens: {non_snac[:10]}")
-            
-            snac_buffer.extend(snac_tokens)
-            
-            # Decode and yield small chunks frequently for low latency
-            while len(snac_buffer) >= DECODE_THRESHOLD:
-                # Take only DECODE_THRESHOLD tokens (small chunks)
-                chunk_tokens = snac_buffer[:DECODE_THRESHOLD]
-                snac_buffer = snac_buffer[DECODE_THRESHOLD:]
                 
                 try:
-                    audio_chunk = _decode_snac_tokens(chunk_tokens, snac_model)
-                    if audio_chunk is not None and len(audio_chunk) > 0:
+                    # Get tokens with timeout to periodically check if generation is done
+                    chunk_tokens = token_queue.get(timeout=0.1)
+                    if chunk_tokens is None:  # Sentinel value
+                        break
+                    
+                    try:
+                        audio_chunk = _decode_snac_tokens(chunk_tokens, snac_model)
+                        if audio_chunk is not None and len(audio_chunk) > 0:
+                            audio_queue.put(audio_chunk)
+                    except Exception as e:
+                        logger.error(f"Failed to decode chunk: {e}")
+                        decoder_error = e
+                    
+                    token_queue.task_done()
+                except queue.Empty:
+                    # Timeout occurred, check again if we should continue
+                    continue
+        except Exception as e:
+            logger.error(f"Decoder thread error: {e}")
+            decoder_error = e
+        finally:
+            decoder_done.set()
+            logger.info("Decoder thread finished")
+    
+    # Start decoder thread
+    decoder_thread = threading.Thread(target=decoder_worker, daemon=True)
+    decoder_thread.start()
+    
+    try:
+        with torch.inference_mode():
+            while total_tokens < MAX_TOKENS:
+                # Generate small batch of tokens for low latency
+                output = model.generate(
+                    current_ids,
+                    max_new_tokens=BATCH_SIZE,
+                    do_sample=False,
+                    use_cache=True,
+                    pad_token_id=pad_token_id,
+                    eos_token_id=END_OF_SPEECH_TOKEN,
+                )
+                
+                # Handle different return types from model.generate()
+                if isinstance(output, torch.Tensor):
+                    output_tensor = output
+                elif isinstance(output, (tuple, list)) and len(output) > 0:
+                    output_tensor = output[0]
+                else:
+                    raise ValueError(f"Unexpected output type: {type(output)}")
+                
+                # Extract new tokens
+                new_tokens = output_tensor[0, current_ids.shape[1]:].tolist()
+                
+                if not new_tokens:
+                    logger.warning("No new tokens generated")
+                    break
+                
+                total_tokens += len(new_tokens)
+                
+                # Debug: Log first batch of tokens to see what model is generating
+                if total_tokens <= 100:
+                    logger.info(f"Generated tokens (first 20): {new_tokens[:20]}")
+                    logger.info(f"Token range for SNAC: [{token_min}, {token_max})")
+                
+                # Check for EOS token
+                eos_found = False
+                for i, tid in enumerate(new_tokens):
+                    if tid in [END_OF_SPEECH_TOKEN, END_OF_AI_TOKEN]:
+                        new_tokens = new_tokens[:i]
+                        eos_found = True
+                        logger.info(f"EOS token found at position {i}")
+                        break
+                
+                # Extract SNAC tokens (audio codes)
+                snac_tokens = [t for t in new_tokens if token_min <= t < token_max]
+                
+                # Debug: Log if no SNAC tokens found
+                if not snac_tokens and new_tokens:
+                    non_snac = [t for t in new_tokens if not (token_min <= t < token_max)]
+                    logger.warning(f"No SNAC tokens in batch! Sample non-SNAC tokens: {non_snac[:10]}")
+                
+                snac_buffer.extend(snac_tokens)
+                
+                # Send token chunks to decoder queue (non-blocking)
+                while len(snac_buffer) >= DECODE_THRESHOLD:
+                    chunk_tokens = snac_buffer[:DECODE_THRESHOLD]
+                    snac_buffer = snac_buffer[DECODE_THRESHOLD:]
+                    
+                    try:
+                        token_queue.put(chunk_tokens, block=False)
+                    except queue.Full:
+                        # If queue is full, wait a bit and try again
+                        # This shouldn't happen often with proper sizing
+                        logger.warning("Token queue full, waiting...")
+                        token_queue.put(chunk_tokens, block=True)
+                
+                # Yield any available audio chunks while generating
+                while True:
+                    try:
+                        audio_chunk = audio_queue.get_nowait()
                         chunk_count += 1
                         yield audio_chunk
+                    except queue.Empty:
+                        break
+                
+                if eos_found:
+                    logger.info(f"EOS found after {total_tokens} tokens")
+                    break
+                
+                # Update for next iteration (KV cache is preserved)
+                current_ids = output_tensor
+            
+            # Process remaining buffer
+            if len(snac_buffer) >= TOKENS_PER_STEP:
+                usable = (len(snac_buffer) // TOKENS_PER_STEP) * TOKENS_PER_STEP
+                try:
+                    token_queue.put(snac_buffer[:usable], block=True)
                 except Exception as e:
-                    logger.error(f"Failed to decode chunk: {e}")
-            
-            if eos_found:
-                logger.info(f"EOS found after {total_tokens} tokens")
-                break
-            
-            # Update for next iteration (KV cache is preserved)
-            current_ids = output_tensor
+                    logger.error(f"Failed to queue final chunk: {e}")
         
-        # Process remaining buffer
-        if len(snac_buffer) >= TOKENS_PER_STEP:
-            usable = (len(snac_buffer) // TOKENS_PER_STEP) * TOKENS_PER_STEP
+        # Signal generation is done
+        generation_done.set()
+        
+        # Wait for decoder to finish processing remaining tokens
+        token_queue.join()  # Wait for all queued items to be processed
+        
+        # Yield any remaining audio chunks
+        while not audio_queue.empty() or not decoder_done.is_set():
             try:
-                audio_chunk = _decode_snac_tokens(snac_buffer[:usable], snac_model)
-                if audio_chunk is not None and len(audio_chunk) > 0:
-                    chunk_count += 1
-                    yield audio_chunk
-            except Exception as e:
-                logger.error(f"Failed to decode final chunk: {e}")
+                audio_chunk = audio_queue.get(timeout=0.1)
+                chunk_count += 1
+                yield audio_chunk
+            except queue.Empty:
+                # If queue is empty and decoder is done, we're finished
+                if decoder_done.is_set() and token_queue.empty():
+                    break
+                # Otherwise, wait a bit more for decoder to process
+                continue
+        
+        # Check for decoder errors
+        if decoder_error:
+            raise decoder_error
+        
+        # Wait for decoder thread to finish
+        decoder_thread.join(timeout=5.0)
+        
+    except Exception as e:
+        logger.error(f"Generation error: {e}")
+        generation_done.set()
+        raise
+    finally:
+        # Ensure decoder thread finishes
+        generation_done.set()
+        if decoder_thread.is_alive():
+            decoder_thread.join(timeout=2.0)
     
     total_time = time.time() - start_time
-    logger.info(f"Streaming complete: {chunk_count} chunks, {total_tokens} tokens, {total_time:.2f}s")
+    logger.info(f"Parallel streaming complete: {chunk_count} chunks, {total_tokens} tokens, {total_time:.2f}s")
 
 
 def generate_speech_complete(text: str, speaker: str) -> np.ndarray:
