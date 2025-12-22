@@ -9,3 +9,5 @@ huggingface-hub
 hindi-xlit
 wordfreq
 bitsandbytes
+vllm>=0.6.0
+peft

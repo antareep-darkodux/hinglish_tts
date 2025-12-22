@@ -1,16 +1,23 @@
 """Flask application entry point."""
 
+import atexit
 import logging
 import os
+import signal
+import sys
 import time
 
 from flask import Flask
 
-from ml.model_loader import load_models
+from ml.model_loader import load_models, cleanup_models
 from api.routes import register_routes
 
 # Set PyTorch memory allocation settings
 os.environ["PYTORCH_ALLOC_CONF"] = "expandable_segments:True,max_split_size_mb:128"
+
+# Set vLLM multiprocessing method (required when CUDA is initialized)
+# This must be set before importing vLLM
+os.environ["VLLM_WORKER_MULTIPROC_METHOD"] = "spawn"
 
 # Configure logging to both console and file
 log_dir = "logs"
@@ -50,13 +57,44 @@ app = Flask(
 
 # Load ML models before starting the server
 logger.info("Initializing ML models...")
-load_models()
-logger.info("✅ ML models initialized")
+try:
+    load_models()
+    logger.info("✅ ML models initialized")
+except Exception as e:
+    logger.error(f"Failed to load models: {e}")
+    raise
 
 # Register all routes
 register_routes(app)
 logger.info("✅ Routes registered")
 
 
+# Register cleanup handlers to properly release GPU memory on shutdown
+def shutdown_handler(signum=None, frame=None):
+    """Handle shutdown signals to clean up models."""
+    logger.info("Shutdown signal received, cleaning up...")
+    cleanup_models()
+    if signum is not None:
+        sys.exit(0)
+
+
+# Register for normal exit
+atexit.register(cleanup_models)
+
+# Register for signals (SIGINT = Ctrl+C, SIGTERM = kill)
+signal.signal(signal.SIGINT, shutdown_handler)
+signal.signal(signal.SIGTERM, shutdown_handler)
+
+
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8002, debug=True)
+    # IMPORTANT: Flask reloader is DISABLED because it's incompatible with vLLM
+    # 
+    # Why? vLLM spawns worker subprocesses that hold GPU memory. When Flask's
+    # reloader restarts the app, it creates new processes while old vLLM workers
+    # are still running, causing "CUDA out of memory" errors.
+    # 
+    # For code changes to take effect, you must manually restart the server.
+    # 
+    # For production, use a WSGI server like gunicorn:
+    #   gunicorn -w 1 -b 0.0.0.0:8002 app:app
+    app.run(host="0.0.0.0", port=8002, debug=True, use_reloader=False)
