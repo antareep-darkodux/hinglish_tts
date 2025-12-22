@@ -158,18 +158,21 @@ def generate_speech_streaming_simple(text: str, speaker: str) -> Generator[np.nd
         nonlocal decoder_error
         try:
             while True:
-                # Check if we should continue: generation not done OR queue has items
                 if generation_done.is_set() and token_queue.empty():
                     break
                 
                 try:
-                    # Get tokens with timeout to periodically check if generation is done
+                    time_start = time.time()
                     chunk_tokens = token_queue.get(timeout=0.1)
-                    if chunk_tokens is None:  # Sentinel value
+                    if chunk_tokens is None:
                         break
-                    
+                    time_end = time.time()
+                    logger.info(f"Time taken to get tokens: {time_end - time_start} seconds")
                     try:
+                        time_start = time.time()
                         audio_chunk = _decode_snac_tokens(chunk_tokens, snac_model)
+                        time_end = time.time()
+                        logger.info(f"Time taken to decode {len(chunk_tokens)} tokens: {time_end - time_start} seconds")
                         if audio_chunk is not None and len(audio_chunk) > 0:
                             audio_queue.put(audio_chunk)
                     except Exception as e:
@@ -178,7 +181,6 @@ def generate_speech_streaming_simple(text: str, speaker: str) -> Generator[np.nd
                     
                     token_queue.task_done()
                 except queue.Empty:
-                    # Timeout occurred, check again if we should continue
                     continue
         except Exception as e:
             logger.error(f"Decoder thread error: {e}")
@@ -193,7 +195,10 @@ def generate_speech_streaming_simple(text: str, speaker: str) -> Generator[np.nd
     
     try:
         with torch.inference_mode():
+            logger.info("Starting generation loop")
             while total_tokens < MAX_TOKENS:
+                time_start = time.time()
+                logger.info(f"Generating tokens... {total_tokens} / {MAX_TOKENS}")
                 # Generate small batch of tokens for low latency
                 output = model.generate(
                     current_ids,
@@ -214,6 +219,9 @@ def generate_speech_streaming_simple(text: str, speaker: str) -> Generator[np.nd
                 
                 # Extract new tokens
                 new_tokens = output_tensor[0, current_ids.shape[1]:].tolist()
+
+                time_end = time.time()
+                logger.info(f"Time taken to generate {len(new_tokens)} tokens: {time_end - time_start} seconds")
                 
                 if not new_tokens:
                     logger.warning("No new tokens generated")
