@@ -111,6 +111,13 @@ def _load_vllm_model(model_id: str, adapter_path: Optional[str] = None):
     
     llm = AsyncLLM.from_engine_args(engine_args)
     
+    # CRITICAL: Start the persistent background event loop for vLLM
+    # This must be done AFTER AsyncLLM is created and BEFORE any requests
+    # vLLM's AsyncLLM requires a single, persistent event loop that lives
+    # for the entire application lifetime
+    from ml.speech_generator import start_vllm_background_loop
+    start_vllm_background_loop()
+    
     logger.info("✅ vLLM AsyncLLM model loaded successfully (supports streaming)")
     return llm
 
@@ -201,22 +208,18 @@ def load_models():
     logger.info("Loading Veena model from %s", MODEL_ID)
     _device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    # Check if MODEL_ID is a local path with PEFT adapter
     adapter_path = None
-    base_model_id = "maya-research/Veena"  # Base model for PEFT adapters
+    base_model_id = "maya-research/Veena"
     
     if os.path.isdir(MODEL_ID) and os.path.exists(os.path.join(MODEL_ID, "adapter_config.json")):
         adapter_path = MODEL_ID
         logger.info(f"Detected PEFT adapter at: {adapter_path}")
     
-    # Check if vLLM is disabled (for real-time streaming, HuggingFace is better)
     disable_vllm = os.environ.get("DISABLE_VLLM", "0") == "1"
     if disable_vllm:
         logger.info("DISABLE_VLLM=1: Using HuggingFace for better streaming latency")
     
-    # Try to use vLLM if available and not disabled
     if _check_vllm_available() and torch.cuda.is_available() and not disable_vllm:
-        # Check GPU memory availability first
         if not _check_gpu_memory_available():
             logger.warning("Not enough GPU memory for vLLM, falling back to HuggingFace")
             _use_vllm = False

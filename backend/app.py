@@ -97,4 +97,4 @@ if __name__ == "__main__":
     # 
     # For production, use a WSGI server like gunicorn:
     #   gunicorn -w 1 -b 0.0.0.0:8002 app:app
-    app.run(host="0.0.0.0", port=8002, debug=True, use_reloader=False)
+    app.run(host="0.0.0.0", port=8002, debug=False, use_reloader=False)

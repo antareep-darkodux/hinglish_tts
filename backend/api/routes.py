@@ -1,14 +1,13 @@
 """Flask routes for TTS API."""
 
 import base64
-import io
 import json
 import logging
 import time
 
-from flask import Response, jsonify, render_template, request, send_file
+from flask import Response, jsonify, render_template, request
 
-from ml import SPEAKERS, SAMPLE_RATE, generate_speech_complete, generate_speech_streaming_simple
+from ml import SPEAKERS, SAMPLE_RATE, generate_speech_streaming_simple
 from transliteration import transliterate_mixed_text
 from hinglish_preprocessor import get_preprocessor
 
@@ -27,54 +26,6 @@ def register_routes(app):
         return jsonify(
             [{"id": sid, "label": label} for sid, label in SPEAKERS.items()]
         )
-
-    @app.post("/api/tts")
-    def tts_endpoint():
-        """Non-streaming endpoint that generates complete audio at once."""
-        payload = request.get_json(silent=True) or {}
-        text = (payload.get("text") or "").strip()
-        speaker = payload.get("speaker") or "kavya"
-
-        if not text:
-            return jsonify({"error": "Text is required."}), 400
-
-        if speaker not in SPEAKERS:
-            return jsonify({"error": f"Speaker '{speaker}' is not available."}), 400
-
-        # Preprocess Hinglish text
-        use_preprocessor = payload.get("preprocess", True)
-        if use_preprocessor:
-            preprocessor = get_preprocessor()
-            text = preprocessor.preprocess(text, strategy="hybrid")
-            logger.info(f"Preprocessed text: {text[:100]}...")
-
-        transliterated_text = transliterate_mixed_text(text)
-
-        try:
-            # Generate complete audio
-            audio = generate_speech_complete(transliterated_text, speaker)
-                
-        except Exception as exc:
-            logger.exception("TTS generation failed")
-            return jsonify({"error": str(exc)}), 500
-
-        buffer = io.BytesIO()
-        try:
-            import soundfile as sf
-        except ImportError as exc:
-            return jsonify({"error": f"soundfile dependency missing: {exc}"}), 500
-
-        sf.write(buffer, audio, SAMPLE_RATE, format="WAV")
-        buffer.seek(0)
-        response = send_file(
-            buffer,
-            mimetype="audio/wav",
-            as_attachment=False,
-            download_name="veena.wav",
-        )
-        encoded_text = base64.b64encode(transliterated_text.encode("utf-8")).decode("ascii")
-        response.headers["X-Transliterated-Text"] = encoded_text
-        return response
 
     @app.post("/api/tts/stream")
     def tts_stream_endpoint():
