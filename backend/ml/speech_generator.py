@@ -192,7 +192,10 @@ def _generate_tokens_vllm_streaming(llm, prompt_tokens: List[int], max_tokens: i
         from vllm import SamplingParams
         sampling_params = SamplingParams(
             max_tokens=max_tokens,
-            temperature=0.0,
+            temperature=0,  # Small temperature to allow variation and prevent repetition loops
+            top_k=4,  # No. top k sampling
+            top_p=0.9,  # Nucleus sampling for quality
+            repetition_penalty=1.1,
             stop_token_ids=[END_OF_SPEECH_TOKEN, END_OF_AI_TOKEN],
         )
         prompts = [{"prompt_token_ids": prompt_tokens}]
@@ -211,7 +214,10 @@ def _generate_tokens_vllm_streaming(llm, prompt_tokens: List[int], max_tokens: i
     
     sampling_params = SamplingParams(
         max_tokens=max_tokens,
-        temperature=0.0,
+        temperature=0,  # Small temperature to allow variation and prevent repetition loops
+        top_k=4,  # No. top k sampling
+        top_p=0.9,  # Nucleus sampling for quality
+        repetition_penalty=1.1, 
         stop_token_ids=[END_OF_SPEECH_TOKEN, END_OF_AI_TOKEN],
         output_kind=RequestOutputKind.CUMULATIVE,
     )
