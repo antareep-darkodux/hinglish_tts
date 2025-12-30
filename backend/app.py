@@ -1,16 +1,16 @@
-"""Flask application entry point."""
+"""FastAPI application entry point."""
 
-import atexit
 import logging
 import os
-import signal
-import sys
 import time
+from contextlib import asynccontextmanager
 
-from flask import Flask
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 
 from ml.model_loader import load_models, cleanup_models
-from api.routes import register_routes
+from api.routes import router, set_templates
 
 # Set PyTorch memory allocation settings
 os.environ["PYTORCH_ALLOC_CONF"] = "expandable_segments:True,max_split_size_mb:128"
@@ -46,55 +46,58 @@ root_logger.addHandler(console_handler)
 logger = logging.getLogger(__name__)
 logger.info(f"📝 Logging to file: {log_file}")
 
-# Create Flask app with correct template and static folders
-# Templates are in frontend/templates, static files in frontend/static
-app = Flask(
-    __name__,
-    template_folder=os.path.join(os.path.dirname(__file__), "..", "frontend", "templates"),
-    static_folder=os.path.join(os.path.dirname(__file__), "..", "frontend", "static"),
-    static_url_path="/static"
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Lifespan context manager for startup and shutdown events."""
+    # Startup: Load ML models
+    logger.info("Initializing ML models...")
+    try:
+        load_models()
+        logger.info("✅ ML models initialized")
+    except Exception as e:
+        logger.error(f"Failed to load models: {e}")
+        raise
+    
+    yield  # App is running
+    
+    # Shutdown: Cleanup models
+    logger.info("Shutdown signal received, cleaning up...")
+    cleanup_models()
+
+
+# Create FastAPI app
+app = FastAPI(
+    title="Hinglish TTS",
+    description="Text-to-Speech API for Hinglish",
+    lifespan=lifespan,
 )
 
-# Load ML models before starting the server
-logger.info("Initializing ML models...")
-try:
-    load_models()
-    logger.info("✅ ML models initialized")
-except Exception as e:
-    logger.error(f"Failed to load models: {e}")
-    raise
+# Set up templates
+templates_path = os.path.join(os.path.dirname(__file__), "..", "frontend", "templates")
+templates = Jinja2Templates(directory=templates_path)
+set_templates(templates)
 
-# Register all routes
-register_routes(app)
+# Mount static files
+static_path = os.path.join(os.path.dirname(__file__), "..", "frontend", "static")
+app.mount("/static", StaticFiles(directory=static_path), name="static")
+
+# Include routes
+app.include_router(router)
 logger.info("✅ Routes registered")
 
 
-# Register cleanup handlers to properly release GPU memory on shutdown
-def shutdown_handler(signum=None, frame=None):
-    """Handle shutdown signals to clean up models."""
-    logger.info("Shutdown signal received, cleaning up...")
-    cleanup_models()
-    if signum is not None:
-        sys.exit(0)
-
-
-# Register for normal exit
-atexit.register(cleanup_models)
-
-# Register for signals (SIGINT = Ctrl+C, SIGTERM = kill)
-signal.signal(signal.SIGINT, shutdown_handler)
-signal.signal(signal.SIGTERM, shutdown_handler)
-
-
 if __name__ == "__main__":
-    # IMPORTANT: Flask reloader is DISABLED because it's incompatible with vLLM
+    import uvicorn
+    
+    # IMPORTANT: Uvicorn reloader is DISABLED because it's incompatible with vLLM
     # 
-    # Why? vLLM spawns worker subprocesses that hold GPU memory. When Flask's
+    # Why? vLLM spawns worker subprocesses that hold GPU memory. When the
     # reloader restarts the app, it creates new processes while old vLLM workers
     # are still running, causing "CUDA out of memory" errors.
     # 
     # For code changes to take effect, you must manually restart the server.
     # 
-    # For production, use a WSGI server like gunicorn:
-    #   gunicorn -w 1 -b 0.0.0.0:8002 app:app
-    app.run(host="0.0.0.0", port=8002, debug=False, use_reloader=False)
+    # For production, run with:
+    #   uvicorn app:app --host 0.0.0.0 --port 8002 --workers 1
+    uvicorn.run(app, host="0.0.0.0", port=8002, reload=False)

@@ -5,7 +5,7 @@ import logging
 import queue
 import threading
 import time
-from typing import Generator, List, Optional
+from typing import AsyncGenerator, Generator, List, Optional
 
 import numpy as np
 import torch
@@ -75,6 +75,15 @@ def start_vllm_background_loop():
         
         logger.info("✅ vLLM Global Background Loop Started")
         return _vllm_loop
+
+
+def get_vllm_loop():
+    """Get the persistent vLLM event loop.
+    
+    Returns:
+        The vLLM event loop, or None if not started
+    """
+    return _vllm_loop
 
 
 def _build_prompt_tokens(text: str, speaker: str, tokenizer) -> List[int]:
@@ -219,7 +228,7 @@ def _generate_tokens_vllm_streaming(llm, prompt_tokens: List[int], max_tokens: i
         top_p=0.9,  # Nucleus sampling for quality
         repetition_penalty=1.1, 
         stop_token_ids=[END_OF_SPEECH_TOKEN, END_OF_AI_TOKEN],
-        output_kind=RequestOutputKind.CUMULATIVE,
+        output_kind=RequestOutputKind.DELTA,  # Use DELTA for true incremental streaming
     )
     
     request_id = f"tts-{uuid.uuid4().hex[:8]}"
@@ -237,6 +246,8 @@ def _generate_tokens_vllm_streaming(llm, prompt_tokens: List[int], max_tokens: i
             gen_start_time = time.time()
             last_token_count = 0
             
+            logger.info(f"🔄 Starting async generation task on vLLM loop")
+            
             # This 'llm' MUST be the same instance used across requests
             # It's bound to the persistent loop
             vllm_gen = llm.generate(
@@ -245,26 +256,29 @@ def _generate_tokens_vllm_streaming(llm, prompt_tokens: List[int], max_tokens: i
                 request_id=request_id,
             )
             
+            logger.info(f"🔄 Got vllm_gen iterator, starting async for loop")
+            
             async for output in vllm_gen:
+                logger.debug(f"🔄 Got output from vllm_gen: finished={output.finished}, outputs={len(output.outputs) if output.outputs else 0}")
                 if output.outputs:
                     completion = output.outputs[0]
-                    all_tokens = list(completion.token_ids)
-                    current_count = len(all_tokens)
+                    # With DELTA mode, token_ids contains only the NEW tokens
+                    new_tokens = list(completion.token_ids)
+                    token_count = len(new_tokens)
                     
-                    if current_count > last_token_count:
-                        new_tokens = all_tokens[last_token_count:]
-                        token_count = len(new_tokens)
+                    if token_count > 0:
                         gen_end_time = time.time()
                         
                         if gen_start_time is not None:
                             gen_duration = gen_end_time - gen_start_time
                             logger.info(f"Time taken to generate {token_count} tokens: {gen_duration} seconds")
                         
-                        last_token_count = current_count
                         gen_start_time = time.time()  # Start timing for next batch
                         
                         # Send data back to the main thread
+                        logger.info(f"🔄 Putting {token_count} tokens into queue")
                         result_queue.put(new_tokens)
+                        logger.info(f"🔄 Tokens put into queue successfully")
                 
                 if output.finished:
                     break
@@ -472,3 +486,108 @@ def generate_speech_streaming_simple(text: str, speaker: str) -> Generator[np.nd
     
     total_time = time.time() - start_time
     logger.info(f"Streaming complete: {chunk_count} chunks, {total_time:.2f}s")
+
+
+async def generate_speech_streaming_async(text: str, speaker: str) -> AsyncGenerator[np.ndarray, None]:
+    """Async version of speech streaming that runs directly on the event loop.
+    
+    This version is designed for FastAPI/Uvicorn where we need true async streaming.
+    It runs vLLM generation directly on the current event loop without cross-thread
+    communication issues.
+    
+    Args:
+        text: Text to synthesize
+        speaker: Speaker ID
+        
+    Yields:
+        Audio chunks as numpy arrays
+    """
+    from vllm import SamplingParams
+    from vllm.sampling_params import RequestOutputKind
+    import uuid
+    
+    logger.info(f"generate_speech_streaming_async: text: {text}, speaker: {speaker}")
+    
+    if speaker not in SPEAKERS:
+        raise ValueError(f"Unsupported speaker '{speaker}'. Available: {list(SPEAKERS.keys())}")
+    
+    llm, tokenizer, snac_model, _, _ = get_models()
+    
+    if not is_using_vllm():
+        raise RuntimeError("vLLM is required for async streaming TTS.")
+    
+    input_tokens = _build_prompt_tokens(text, speaker, tokenizer)
+    
+    DECODE_WINDOWS = 6  # Decode 6 windows (42 tokens ≈ 0.51s audio)
+    DECODE_THRESHOLD = TOKENS_PER_STEP * DECODE_WINDOWS
+    
+    snac_buffer: List[int] = []
+    chunk_count = 0
+    
+    sampling_params = SamplingParams(
+        max_tokens=2000,
+        temperature=0,
+        top_k=4,
+        top_p=0.9,
+        repetition_penalty=1.1,
+        stop_token_ids=[END_OF_SPEECH_TOKEN, END_OF_AI_TOKEN],
+        output_kind=RequestOutputKind.DELTA,
+    )
+    
+    request_id = f"tts-{uuid.uuid4().hex[:8]}"
+    prompt_input = {"prompt_token_ids": input_tokens}
+    
+    logger.info(f"Starting async streaming TTS | Speaker: '{speaker}' | Text: {len(text)} chars")
+    start_time = time.time()
+    
+    try:
+        # Use vLLM's async generator directly
+        async for output in llm.generate(
+            prompt=prompt_input,
+            sampling_params=sampling_params,
+            request_id=request_id,
+        ):
+            if output.outputs:
+                completion = output.outputs[0]
+                new_tokens = list(completion.token_ids)
+                
+                if new_tokens:
+                    # Extract SNAC tokens
+                    new_snac = _extract_snac_tokens(new_tokens)
+                    snac_buffer.extend(new_snac)
+                    
+                    # Decode when we have enough tokens
+                    while len(snac_buffer) >= DECODE_THRESHOLD:
+                        chunk_tokens = snac_buffer[:DECODE_THRESHOLD]
+                        snac_buffer = snac_buffer[DECODE_THRESHOLD:]
+                        
+                        try:
+                            audio_chunk = _decode_snac_tokens(chunk_tokens, snac_model)
+                            if audio_chunk is not None and len(audio_chunk) > 0:
+                                chunk_count += 1
+                                logger.info(f"🎵 Yielding audio chunk {chunk_count} ({len(audio_chunk)} samples)")
+                                yield audio_chunk
+                        except Exception as e:
+                            logger.error(f"Failed to decode chunk: {e}")
+            
+            if output.finished:
+                break
+        
+        # Process remaining tokens
+        if len(snac_buffer) >= TOKENS_PER_STEP:
+            usable = (len(snac_buffer) // TOKENS_PER_STEP) * TOKENS_PER_STEP
+            try:
+                audio_chunk = _decode_snac_tokens(snac_buffer[:usable], snac_model)
+                if audio_chunk is not None and len(audio_chunk) > 0:
+                    chunk_count += 1
+                    logger.info(f"🎵 Yielding final audio chunk {chunk_count} ({len(audio_chunk)} samples)")
+                    yield audio_chunk
+            except Exception as e:
+                logger.error(f"Failed to decode final chunk: {e}")
+        
+        total_time = time.time() - start_time
+        logger.info(f"✅ Async streaming complete: {chunk_count} chunks, {total_time:.2f}s")
+        
+    except Exception as e:
+        logger.error(f"Async streaming error: {e}", exc_info=True)
+        raise
