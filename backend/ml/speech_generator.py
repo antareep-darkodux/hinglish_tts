@@ -490,17 +490,6 @@ def generate_speech_streaming_simple(text: str, speaker: str) -> Generator[np.nd
 
 async def generate_speech_streaming_async(text: str, speaker: str) -> AsyncGenerator[np.ndarray, None]:
     """Async version of speech streaming that runs directly on the event loop.
-    
-    This version is designed for FastAPI/Uvicorn where we need true async streaming.
-    It runs vLLM generation directly on the current event loop without cross-thread
-    communication issues.
-    
-    Args:
-        text: Text to synthesize
-        speaker: Speaker ID
-        
-    Yields:
-        Audio chunks as numpy arrays
     """
     from vllm import SamplingParams
     from vllm.sampling_params import RequestOutputKind
